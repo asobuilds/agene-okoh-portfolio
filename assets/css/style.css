@@ -116,9 +116,9 @@ strong { color: #ffffff; font-weight: 600; }
 .btn-ghost:hover { color: var(--accent); background: var(--accent-soft); }
 .btn svg { width: 16px; height: 16px; }
 
-.status-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 500; padding: 6px 14px; border-radius: 999px; background: var(--success-soft); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 25%, transparent); }
+.status-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 0.68rem; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--success-soft); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 25%, transparent); }
 .status-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--success); animation: pulseDot 2s infinite; }
-.tag { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; padding: 4px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent); }
+.tag { display: inline-block; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 500; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
 .card {
@@ -138,10 +138,13 @@ strong { color: #ffffff; font-weight: 600; }
   min-height: 100vh;
   display: flex;
   align-items: center;
-  background: #0a0a0f;
+  background: linear-gradient(90deg, #0a0a0f 0%, #1a1a24 100%);
+  background-size: cover;
+  background-position: center;
   color: #ffffff;
   padding: 120px 0 80px;
 }
+.hero-content { max-width: 800px; margin: 0 auto; }
 .hero .container {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -151,7 +154,7 @@ strong { color: #ffffff; font-weight: 600; }
 .hero h1 {
   font-size: clamp(2rem, 5vw, 3.25rem);
   color: #ffffff;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   line-height: 1.15;
 }
 .hero h1 .accent {
@@ -161,23 +164,23 @@ strong { color: #ffffff; font-weight: 600; }
   font-size: clamp(1rem, 1.3vw, 1.2rem);
   color: rgba(255, 255, 255, 0.9);
   max-width: 600px;
-  margin-bottom: 32px;
+  margin-bottom: 40px;
   min-height: 1.8em;
 }
 .hero .hero-eyebrow {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: #4ade80;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 .hero .hero-ctas {
   display: flex;
-  gap: 14px;
+  gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 0;
+  margin-bottom: 24px;
 }
 .hero-image {
   width: 100%;
