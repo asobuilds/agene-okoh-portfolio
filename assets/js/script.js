@@ -243,10 +243,7 @@
   const typingEl = document.querySelector('.typing-text');
   if (typingEl && !prefersReduced) {
     const phrases = [
-      "Initializing Agene's Portfolio...",
-      "Loading Python backend...",
-      "Compiling React frontend...",
-      "Ready to scale."
+      "Full-stack Python, Go, and React engineering built for high-velocity teams and zero technical debt."
     ];
     let pi = 0, ci = 0, deleting = false;
     (function type() {
@@ -259,7 +256,7 @@
       setTimeout(type, delay);
     })();
   } else if (typingEl) {
-    typingEl.textContent = "Initializing Agene's Portfolio...";
+    typingEl.textContent = "Full-stack Python, Go, and React engineering built for high-velocity teams and zero technical debt.";
   }
 
 })();
