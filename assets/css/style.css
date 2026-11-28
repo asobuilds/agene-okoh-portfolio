@@ -137,9 +137,9 @@ strong { color: #ffffff; font-weight: 600; }
   min-height: 100vh;
   display: flex;
   align-items: center;
-  background-image: linear-gradient(to right, rgba(245, 245, 245, 0.85) 0%, rgba(245, 245, 245, 0.6) 40%, rgba(245, 245, 245, 0) 70%), url('../images/hero-wide.jpg');
+  background-image: linear-gradient(to right, rgba(245, 245, 245, 0.85) 0%, rgba(245, 245, 245, 0.4) 50%, rgba(245, 245, 245, 0) 100%), url('../images/hero-wide.jpg');
   background-size: cover;
-  background-position: center;
+  background-position: center center;
   background-attachment: fixed;
   background-repeat: no-repeat;
   overflow: hidden;
@@ -148,7 +148,7 @@ strong { color: #ffffff; font-weight: 600; }
   position: relative;
   z-index: 2;
   max-width: 650px;
-  padding: 0 5%;
+  padding: 0 2%;
   color: #111111;
 }
 .hero-eyebrow {
@@ -156,12 +156,17 @@ strong { color: #ffffff; font-weight: 600; }
   font-weight: 600;
   margin-bottom: 20px;
   color: #333;
+  animation: fadeInUp 0.6s ease-out forwards;
+  animation-delay: 0.1s;
 }
 .hero h1 {
   font-size: clamp(2.5rem, 5vw, 4rem);
   line-height: 1.1;
   margin-bottom: 24px;
   font-weight: 800;
+  color: #111;
+  animation: fadeInUp 0.8s ease-out forwards;
+  animation-delay: 0.2s;
 }
 .gradient-text {
   background: linear-gradient(90deg, #2563eb, #06b6d4);
@@ -174,10 +179,17 @@ strong { color: #ffffff; font-weight: 600; }
   margin-bottom: 40px;
   line-height: 1.6;
   max-width: 500px;
+  animation: fadeInUp 1s ease-out forwards;
+  animation-delay: 0.3s;
 }
 .hero-buttons {
   display: flex;
   gap: 16px;
+}
+.hero-ctas .btn {
+  animation: fadeInUp 1s ease-out forwards;
+  animation-delay: 0.4s;
+  opacity: 0;
 }
 .btn {
   padding: 14px 28px;
@@ -1219,4 +1231,9 @@ input, textarea, select {
     animation: none;
     overflow-x: auto;
   }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
