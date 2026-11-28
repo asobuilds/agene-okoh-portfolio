@@ -242,7 +242,12 @@
   /* ============ TYPING EFFECT ============ */
   const typingEl = document.querySelector('.typing-text');
   if (typingEl && !prefersReduced) {
-    const phrases = ['AI Native | Full Stack Developer | Software Engineer','Building digital solutions with AI','Python • Go • React','Turning ideas into impact'];
+    const phrases = [
+      "Initializing Agene's Portfolio...",
+      "Loading Python backend...",
+      "Compiling React frontend...",
+      "Ready to scale."
+    ];
     let pi = 0, ci = 0, deleting = false;
     (function type() {
       const phrase = phrases[pi];
@@ -254,7 +259,7 @@
       setTimeout(type, delay);
     })();
   } else if (typingEl) {
-    typingEl.textContent = 'AI Native | Full Stack Developer | Software Engineer';
+    typingEl.textContent = "Initializing Agene's Portfolio...";
   }
 
 })();

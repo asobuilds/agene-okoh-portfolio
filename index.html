@@ -19,13 +19,24 @@
 
     <!-- Hero Section -->
     <section class="hero container">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <div class="hero-eyebrow">🟢 Available for Q1/Q2 Projects · Remote Worldwide</div>
+      <div class="terminal-hero">
+        <div class="terminal-hero-header">
+          <div class="terminal-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <span class="terminal-tab-icon">⚡</span> ~/portfolio/src/hero.tsx
+          </div>
+        </div>
+        <div class="terminal-hero-body">
+          <div class="terminal-line"><span class="t-prompt">$</span> <span class="t-command">./start-career.sh --mode=production</span></div>
+          <div class="hero-eyebrow" style="margin: 12px 0 16px;">🟢 Available for Q1/Q2 Projects · Remote Worldwide</div>
           <h1>I build <span class="accent">intelligent</span> digital products that scale.</h1>
           <p class="hero-sub"><span class="typing-text"></span></p>
-          <div class="hero-ctas">
-            <a href="contact.html" class="btn btn-primary">Hire Me — Let's Talk
+          <div class="terminal-ctas">
+            <a href="contact.html" class="btn btn-primary">Hire Me
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </a>
             <a href="projects.html" class="btn btn-secondary">Explore Projects</a>
@@ -35,6 +46,132 @@
             <span>⚡ Python · Go · React</span>
             <span>⏱️ Reply within 24h</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid Section -->
+    <section class="section container fade-in">
+      <div class="section-header" style="margin-bottom: 24px;">
+        <div class="section-eyebrow">At a glance</div>
+        <h2>Ecosystem Overview</h2>
+        <p>Featured work, core tech stack, current availability, and latest writing.</p>
+      </div>
+      <div class="bento-grid">
+        <!-- Box 1 (Large): Featured Project -->
+        <a href="projects/devcraft-career.html" class="bento-card bento-large">
+          <div>
+            <div class="section-eyebrow" style="margin-bottom: 8px;">Featured Project</div>
+            <h3 style="font-size: 1.5rem; margin-bottom: 12px;">DevCraft Career</h3>
+            <p>A professional CV builder that scans the internet for matching jobs and sends users the apply link. Deployed and in production use.</p>
+            <div class="tags" style="margin-top: 16px;">
+              <span class="tag">React</span>
+              <span class="tag">Python</span>
+              <span class="tag">Job APIs</span>
+            </div>
+          </div>
+          <div style="margin-top: 24px; font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px;">
+            Explore case study →
+          </div>
+        </a>
+
+        <!-- Box 2 (Small): Tech Stack -->
+        <div class="bento-card bento-small">
+          <div>
+            <div class="section-eyebrow" style="margin-bottom: 8px;">Tech Stack</div>
+            <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Core Stack</h3>
+            <p style="font-size: 0.9rem;">Python, Go, React, Vercel</p>
+          </div>
+          <div class="tags" style="margin-top: 16px;">
+            <span class="tag">Python</span>
+            <span class="tag">Go</span>
+            <span class="tag">React</span>
+            <span class="tag">Vercel</span>
+          </div>
+        </div>
+
+        <!-- Box 3 (Small): Location & Status -->
+        <div class="bento-card bento-small">
+          <div>
+            <div class="section-eyebrow" style="margin-bottom: 8px;">Location & Status</div>
+            <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Remote Worldwide</h3>
+            <p style="font-size: 0.9rem;">Available for Q1/Q2 Projects.</p>
+          </div>
+          <div style="margin-top: 16px;">
+            <span class="status-badge">Available for hire</span>
+          </div>
+        </div>
+
+        <!-- Box 4 (Wide): Latest Writing -->
+        <a href="blog/map-and-territory.html" class="bento-card bento-wide">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+            <div>
+              <div class="section-eyebrow" style="margin-bottom: 6px;">Latest Writing · Essay</div>
+              <h3 style="font-size: 1.25rem; margin-bottom: 6px;">The Map and the Territory — Two Kinds of Engineering Knowledge</h3>
+              <p style="font-size: 0.9rem;">Software engineering vs infrastructure — a philosophical look at where value sits in the AI era.</p>
+            </div>
+            <span class="btn btn-secondary" style="white-space: nowrap; flex-shrink: 0;">Read essay →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Metrics Section -->
+    <section class="section container fade-in metrics-section">
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value" data-target="5" data-suffix="+">0+</div>
+          <div class="metric-label">Apps Built & Shipped</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" data-target="100" data-suffix="%">0%</div>
+          <div class="metric-label">Uptime & Reliability</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" data-target="3" data-suffix="+">0+</div>
+          <div class="metric-label">Years Experience</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" data-target="24" data-suffix="h">0h</div>
+          <div class="metric-label">Response Guarantee</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee Section -->
+    <section class="marquee-section">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span class="marquee-item">AI-Native</span>
+          <span class="marquee-separator">✦</span>
+          <span class="marquee-item">60fps UX</span>
+          <span class="marquee-separator">✦</span>
+          <span class="marquee-item">Python</span>
+          <span class="marquee-separator">✦</span>
+          <span class="marquee-item">Go</span>
+          <span class="marquee-separator">✦</span>
+          <span class="marquee-item">React</span>
+          <span class="marquee-separator">✦</span>
+          <span class="marquee-item">Full-Stack</span>
+          <span class="marquee-separator">✦</span>
+          <span class="marquee-item">Cloud Architecture</span>
+          <span class="marquee-separator">✦</span>
+        </div>
+        <div class="marquee-content" aria-hidden="true">
+          <span class="marquee-item">AI-Native</span>
+          <span class="marquee-separator">✦</span>
+          <span class="marquee-item">60fps UX</span>
+          <span class="marquee-separator">✦</span>
+          <span class="marquee-item">Python</span>
+          <span class="marquee-separator">✦</span>
+          <span class="marquee-item">Go</span>
+          <span class="marquee-separator">✦</span>
+          <span class="marquee-item">React</span>
+          <span class="marquee-separator">✦</span>
+          <span class="marquee-item">Full-Stack</span>
+          <span class="marquee-separator">✦</span>
+          <span class="marquee-item">Cloud Architecture</span>
+          <span class="marquee-separator">✦</span>
         </div>
       </div>
     </section>
@@ -315,6 +452,42 @@
           });
         });
       });
+
+      // Metrics Count-up on scroll
+      const metricValues = document.querySelectorAll('.metric-value');
+      let counted = false;
+
+      const runCounter = (el) => {
+        const target = parseInt(el.getAttribute('data-target'), 10);
+        const suffix = el.getAttribute('data-suffix') || '';
+        let current = 0;
+        const duration = 1500;
+        const stepTime = Math.abs(Math.floor(duration / target));
+        
+        const timer = setInterval(() => {
+          current++;
+          el.textContent = current + suffix;
+          if (current >= target) {
+            clearInterval(timer);
+            el.textContent = target + suffix;
+          }
+        }, Math.max(stepTime, 20));
+      };
+
+      const metricsObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !counted) {
+            counted = true;
+            metricValues.forEach(el => runCounter(el));
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+
+      const metricsSection = document.querySelector('.metrics-section');
+      if (metricsSection) {
+        metricsObserver.observe(metricsSection);
+      }
     });
   </script>
   <script src="assets/js/script.js"></script>
