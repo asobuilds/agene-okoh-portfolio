@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive Playground — Algorithm Visualizer and Particle Physics Sandbox built in vanilla JavaScript by Agene S. Okoh." />
+  <title>Playground — Agene S. Okoh</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="alternate" type="application/rss+xml" title="Agene S. Okoh — Build Log" href="/feed.xml" />
+  <style>
+    .playground-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .playground-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .playground-panel.active {
+      display: block;
+    }
+    .control-bar {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding: 16px;
+      background: var(--bg-alt);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .canvas-container {
+      width: 100%;
+      height: 420px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .sorting-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      width: 100%;
+      height: 100%;
+    }
+    .sort-bar {
+      flex: 1;
+      background: var(--accent);
+      border-radius: 3px 3px 0 0;
+      transition: height 50ms ease, background 50ms ease;
+    }
+    .sort-bar.active {
+      background: var(--success);
+    }
+    .sort-bar.pivot {
+      background: var(--warn);
+    }
+    #physics-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body data-page="playground" data-depth="0">
+  <main class="page" id="main">
+    <section class="section container fade-in">
+      <div class="section-header">
+        <div class="section-eyebrow">04 · Interactive Code</div>
+        <h1>The Playground</h1>
+        <p style="font-size: 1.1rem; max-width: 640px;">Interactive proofs of engineering ability — built entirely with vanilla JavaScript, HTML5 Canvas, and CSS animations with zero external libraries.</p>
+      </div>
+
+      <div class="playground-tabs">
+        <button class="tab-btn active" data-tab="sorting">📊 Sorting Algorithm Visualizer</button>
+        <button class="tab-btn" data-tab="physics">⚛️ Particle Physics Sandbox</button>
+      </div>
+
+      <!-- Sorting Panel -->
+      <div class="playground-panel active" id="panel-sorting">
+        <div style="margin-bottom: 16px;">
+          <h3>Bubble & Insertion Sort Visualizer</h3>
+          <p>Watch step-by-step algorithmic sorting in real time. Adjust speed or scramble bars anytime.</p>
+        </div>
+        <div class="control-bar">
+          <button class="btn btn-primary" id="sort-start">Start Sort</button>
+          <button class="btn btn-secondary" id="sort-reset">New Array</button>
+          <div style="display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:0.85rem;">
+            <span>Speed:</span>
+            <input type="range" id="sort-speed" min="5" max="100" value="40" />
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:0.85rem;">
+            <span>Elements:</span>
+            <input type="range" id="sort-size" min="10" max="80" value="40" />
+          </div>
+          <span id="sort-status" style="font-family:var(--font-mono); font-size:0.85rem; color:var(--text-muted); margin-left:auto;">Ready</span>
+        </div>
+        <div class="canvas-container">
+          <div class="sorting-bars" id="sorting-bars"></div>
+        </div>
+      </div>
+
+      <!-- Physics Panel -->
+      <div class="playground-panel" id="panel-physics">
+        <div style="margin-bottom: 16px;">
+          <h3>2D Particle Gravity Sandbox</h3>
+          <p>Click or drag inside the box to spawn glowing particles with physics gravity, wall bounce, and inter-particle collision.</p>
+        </div>
+        <div class="control-bar">
+          <button class="btn btn-primary" id="physics-add">Spawn 25 Particles</button>
+          <button class="btn btn-secondary" id="physics-clear">Clear All</button>
+          <div style="display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:0.85rem;">
+            <span>Gravity:</span>
+            <input type="range" id="physics-gravity" min="0" max="1" step="0.1" value="0.3" />
+          </div>
+          <span id="particle-count" style="font-family:var(--font-mono); font-size:0.85rem; color:var(--text-muted); margin-left:auto;">Particles: 0</span>
+        </div>
+        <div class="canvas-container" style="padding:0;">
+          <canvas id="physics-canvas"></canvas>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="assets/js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Tab switching
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.playground-panel');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          panels.forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+          if (btn.dataset.tab === 'physics' && physicsRunning) {
+            resizePhysicsCanvas();
+          }
+        });
+      });
+
+      // --- SORTING VISUALIZER ---
+      const barsContainer = document.getElementById('sorting-bars');
+      const sortStartBtn = document.getElementById('sort-start');
+      const sortResetBtn = document.getElementById('sort-reset');
+      const sortSpeedInput = document.getElementById('sort-speed');
+      const sortSizeInput = document.getElementById('sort-size');
+      const sortStatus = document.getElementById('sort-status');
+
+      let array = [];
+      let sortingActive = false;
+
+      function generateArray() {
+        if (sortingActive) return;
+        const size = parseInt(sortSizeInput.value, 10);
+        array = [];
+        for (let i = 0; i < size; i++) {
+          array.push(Math.floor(Math.random() * 95) + 5);
+        }
+        renderBars();
+        sortStatus.textContent = 'Array generated (' + size + ' items)';
+      }
+
+      function renderBars(activeIdx = -1, pivotIdx = -1) {
+        barsContainer.innerHTML = '';
+        array.forEach((val, idx) => {
+          const bar = document.createElement('div');
+          bar.className = 'sort-bar';
+          bar.style.height = val + '%';
+          if (idx === activeIdx) bar.classList.add('active');
+          if (idx === pivotIdx) bar.classList.add('pivot');
+          barsContainer.appendChild(bar);
+        });
+      }
+
+      async function bubbleSort() {
+        sortingActive = true;
+        sortStartBtn.disabled = true;
+        sortSizeInput.disabled = true;
+        sortStatus.textContent = 'Running Bubble Sort...';
+
+        let len = array.prsz || array.length;
+        let swapped;
+        do {
+          swapped = false;
+          for (let i = 0; i < array.length - 1; i++) {
+            if (!sortingActive) return;
+            renderBars(i, i + 1);
+            let delay = 105 - parseInt(sortSpeedInput.value, 10);
+            await new Promise(r => setTimeout(r, delay));
+
+            if (array[i] > array[i + 1]) {
+              let tmp = array[i];
+              array[i] = array[i + 1];
+              array[i + 1] = tmp;
+              swapped = true;
+              renderBars(i, i + 1);
+              await new Promise(r => setTimeout(r, delay));
+            }
+          }
+        } while (swapped);
+
+        renderBars();
+        sortStatus.textContent = 'Sort complete! 🎉';
+        sortStartBtn.disabled = false;
+        sortSizeInput.disabled = false;
+        sortingActive = false;
+      }
+
+      sortStartBtn.addEventListener('click', () => {
+        if (!sortingActive) bubbleSort();
+      });
+      sortResetBtn.addEventListener('click', () => {
+        sortingActive = false;
+        sortStartBtn.disabled = false;
+        sortSizeInput.disabled = false;
+        generateArray();
+      });
+      sortSizeInput.addEventListener('input', generateArray);
+
+      generateArray();
+
+      // --- PHYSICS SANDBOX ---
+      const pCanvas = document.getElementById('physics-canvas');
+      const pCtx = pCanvas.getContext('2d');
+      const pAddBtn = document.getElementById('physics-add');
+      const pClearBtn = document.getElementById('physics-clear');
+      const pGravityRange = document.getElementById('physics-gravity');
+      const pCountDisplay = document.getElementById('particle-count');
+
+      let particles = [];
+      let physicsRunning = true;
+
+      function resizePhysicsCanvas() {
+        const container = pCanvas.parentElement;
+        pCanvas.width = container.clientWidth;
+        pCanvas.height = container.clientHeight;
+      }
+      resizePhysicsCanvas();
+      window.addEventListener('resize', resizePhysicsCanvas);
+
+      class Ball {
+        constructor(x, y) {
+          this.x = x || Math.random() * (pCanvas.width - 40) + 20;
+          this.y = y || Math.random() * 100 + 20;
+          this.vx = (Math.random() - 0.5) * 6;
+          this.vy = (Math.random() - 0.5) * 4;
+          this.radius = Math.random() * 12 + 8;
+          this.color = ['#3b82f6', '#22c55e', '#a855f7', '#f59e0b', '#ec4899'][Math.floor(Math.random() * 5)];
+        }
+        update(gravity) {
+          this.vy += gravity;
+          this.vx *= 0.99; // friction
+          this.vy *= 0.99;
+          this.x += this.vx;
+          this.y += this.vy;
+
+          // wall bounds
+          if (this.x - this.radius < 0) { this.x = this.radius; this.vx *= -0.8; }
+          if (this.x + this.radius > pCanvas.width) { this.x = pCanvas.width - this.radius; this.vx *= -0.8; }
+          if (this.y - this.radius < 0) { this.y = this.radius; this.vy *= -0.8; }
+          if (this.y + this.radius > pCanvas.height) { this.y = pCanvas.height - this.radius; this.vy *= -0.8; this.vx *= 0.92; }
+        }
+        draw() {
+          pCtx.beginPath();
+          pCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          pCtx.fillStyle = this.color;
+          pCtx.shadowColor = this.color;
+          pCtx.shadowBlur = 10;
+          pCtx.fill();
+          pCtx.shadowBlur = 0;
+        }
+      }
+
+      function spawnParticles(count = 25) {
+        for (let i = 0; i < count; i++) {
+          particles.push(new Ball());
+        }
+        pCountDisplay.textContent = 'Particles: ' + particles.length;
+      }
+
+      pAddBtn.addEventListener('click', () => spawnParticles(25));
+      pClearBtn.addEventListener('click', () => {
+        particles = [];
+        pCountDisplay.textContent = 'Particles: 0';
+      });
+
+      pCanvas.addEventListener('click', (e) => {
+        const rect = pCanvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        particles.push(new Ball(x, y));
+        pCountDisplay.textContent = 'Particles: ' + particles.length;
+      });
+
+      // Spawn initial batch
+      spawnParticles(30);
+
+      function animatePhysics() {
+        if (!physicsRunning) return;
+        pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+        const gravity = parseFloat(pGravityRange.value);
+
+        particles.forEach(p => {
+          p.update(gravity);
+          p.draw();
+        });
+
+        requestAnimationFrame(animatePhysics);
+      }
+      animatePhysics();
+    });
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

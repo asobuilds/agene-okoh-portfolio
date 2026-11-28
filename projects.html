@@ -6,29 +6,100 @@
   <meta name="description" content="Projects by Agene S. Okoh — AI-powered web applications, full-stack platforms, and digital products." />
   <title>Projects — Agene S. Okoh</title>
   <link rel="stylesheet" href="assets/css/style.css" />
-  <link rel="alternate" type="application/rss+xml" title="Agene S. Okoh � Build Log" href="/feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Agene S. Okoh — Build Log" href="/feed.xml" />
+  <style>
+    .project-filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+      align-items: center;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .project-card {
+      transition: transform 250ms ease, opacity 250ms ease, box-shadow 250ms ease;
+    }
+    .project-card.hidden {
+      display: none !important;
+    }
+    .search-box {
+      margin-bottom: 24px;
+      max-width: 400px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+  </style>
 </head>
 <body data-page="projects" data-depth="0">
   <main class="page" id="main">
     <section class="section container fade-in">
       <div class="section-header">
         <div class="section-eyebrow">03 · Projects</div>
-        <h1>Projects</h1>
+        <h1>Projects Showcase</h1>
         <p style="font-size: 1.1rem; max-width: 640px;">Real solutions to real problems — from AI tools for farmers to public-safety platforms and job-matching engines.</p>
       </div>
 
-      <div class="projects-grid">
-        <a href="projects/portfolio-ecosystem.html" class="project-card">
-          <div class="project-thumb">??</div>
+      <!-- Search & Filters -->
+      <div class="search-box">
+        <input type="text" id="project-search" class="search-input" placeholder="Search projects by keyword, tech, or feature..." autocomplete="off" />
+      </div>
+
+      <div class="project-filters" id="project-filters">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="React">React</button>
+        <button class="filter-btn" data-filter="Python">Python</button>
+        <button class="filter-btn" data-filter="Go">Go</button>
+        <button class="filter-btn" data-filter="AI/ML">AI/ML</button>
+        <button class="filter-btn" data-filter="Landing Page">Landing Page</button>
+        <button class="filter-btn" data-filter="3D">3D / Interactive</button>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        <a href="projects/portfolio-ecosystem.html" class="project-card" data-tags="HTML/CSS/JS Design System SEO Vercel Portfolio Ecosystem">
+          <div class="project-thumb">🎨</div>
           <div class="project-body">
             <h3>Portfolio Ecosystem</h3>
-            <p>My own portfolio, rebuilt from a single page into a full multi-page ecosystem � design system, blog, SEO, analytics, and a working contact funnel.</p>
+            <p>My own portfolio, rebuilt from a single page into a full multi-page ecosystem — design system, blog, SEO, analytics, and a working contact funnel.</p>
             <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">Design System</span><span class="tag">SEO</span><span class="tag">Vercel</span></div>
-            <span class="project-link">Read case study ?</span>
+            <span class="project-link">Read case study →</span>
           </div>
         </a>
 
-        <a href="projects/devcraft-career.html" class="project-card">
+        <a href="projects/devcraft-career.html" class="project-card" data-tags="React Python Job APIs Vercel DevCraft Career">
           <div class="project-thumb">💼</div>
           <div class="project-body">
             <h3>DevCraft Career</h3>
@@ -38,8 +109,8 @@
           </div>
         </a>
 
-        <a href="projects/nativityguard.html" class="project-card">
-          <div class="project-thumb">🛡︝</div>
+        <a href="projects/nativityguard.html" class="project-card" data-tags="Go React 19 PostgreSQL GIS NativityGuard">
+          <div class="project-thumb">🛡️</div>
           <div class="project-body">
             <h3>NativityGuard</h3>
             <p>Bridging rural Nigerian communities and local security units. Full case lifecycle, GIS crime index map, SOS alerts, and accountability workflows.</p>
@@ -48,7 +119,7 @@
           </div>
         </a>
 
-        <a href="projects/plant-assistant.html" class="project-card">
+        <a href="projects/plant-assistant.html" class="project-card" data-tags="Python AI/ML Streamlit PWA Plant Assistant">
           <div class="project-thumb">🌱</div>
           <div class="project-body">
             <h3>Plant Assistant</h3>
@@ -58,7 +129,7 @@
           </div>
         </a>
 
-        <a href="projects/leadclear-journal.html" class="project-card">
+        <a href="projects/leadclear-journal.html" class="project-card" data-tags="Landing Page Selar Systeme.io Vercel LeadClear Journal">
           <div class="project-thumb">📘</div>
           <div class="project-body">
             <h3>LeadClear Journal Landing Page</h3>
@@ -68,8 +139,8 @@
           </div>
         </a>
 
-        <a href="projects/my-creative-partner.html" class="project-card">
-          <div class="project-thumb">🎨</div>
+        <a href="projects/my-creative-partner.html" class="project-card" data-tags="3D AI Voice Collaborative My Creative Partner">
+          <div class="project-thumb">✨</div>
           <div class="project-body">
             <h3>My Creative Partner</h3>
             <p>Collaborative 3D/4K/HD game where users prompt a system with text or voice to visualize their thoughts and ideas in a philosophical 3D quest. Real-time generation.</p>
@@ -78,18 +149,72 @@
           </div>
         </a>
 
-        <div class="project-card">
+        <div class="project-card" data-tags="More Coming Soon">
           <div class="project-thumb">🚀</div>
           <div class="project-body">
             <h3>More Coming Soon</h3>
             <p>I'm actively building innovative solutions. Check back for updates, or reach out if you'd like to collaborate on something new.</p>
-            <a href="contact.html" class="project-link">Get in touch →</a>
+            <a href="contact.html" class="project-link" style="margin-top:auto;">Get in touch →</a>
           </div>
         </div>
       </div>
     </section>
   </main>
   <script src="assets/js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.project-card');
+      const searchInput = document.getElementById('project-search');
+
+      let currentFilter = localStorage.getItem('projectFilter') || 'all';
+
+      function applyFilter(filter) {
+        currentFilter = filter;
+        localStorage.setItem('projectFilter', filter);
+
+        filterBtns.forEach(btn => {
+          if (btn.dataset.filter === filter) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+
+        const query = searchInput.value.toLowerCase().trim();
+
+        cards.forEach(card => {
+          const tags = card.getAttribute('data-tags') || '';
+          const text = card.textContent.toLowerCase();
+          const matchesFilter = filter === 'all' || tags.includes(filter) || (filter === '3D' && tags.includes('3D'));
+          const matchesSearch = !query || text.includes(query);
+
+          if (matchesFilter && matchesSearch) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyFilter(btn.dataset.filter);
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          applyFilter(currentFilter);
+        });
+      }
+
+      // Initial restore
+      if (currentFilter !== 'all') {
+        applyFilter(currentFilter);
+      }
+    });
+  </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

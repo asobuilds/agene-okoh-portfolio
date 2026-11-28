@@ -13,6 +13,7 @@
     { id: 'experience', label: 'Experience', href: root + 'experience.html' },
     { id: 'projects',   label: 'Projects',   href: root + 'projects.html' },
     { id: 'services',   label: 'Services',   href: root + 'services.html' },
+    { id: 'playground', label: 'Playground', href: root + 'playground.html' },
     { id: 'process',    label: 'Process',    href: root + 'process.html' },
     { id: 'blog',       label: 'Writing',    href: root + 'blog/index.html' },
     { id: 'contact',    label: 'Contact',    href: root + 'contact.html' }

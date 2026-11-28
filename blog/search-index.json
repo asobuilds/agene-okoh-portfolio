@@ -2,56 +2,56 @@
   {
     "title": "The Map and the Territory — Two Kinds of Engineering Knowledge",
     "url": "/blog/map-and-territory",
-    "date": "Dec 31, 2025",
+    "date": "Jan 1, 2026",
     "tags": "Essay Philosophy Engineering AI Career",
     "desc": "A philosophical comparison of software engineering skills and infrastructure knowledge — where value sits in the AI era, and why the choice isn't binary."
   },
   {
     "title": "How I Built DevCraft Career",
     "url": "/blog/building-devcraft-career",
-    "date": "Dec 31, 2025",
+    "date": "Jan 1, 2026",
     "tags": "React Python Job APIs Vercel",
     "desc": "How I built DevCraft Career — a CV builder that scans the internet for matching jobs and sends users the apply link."
   },
   {
     "title": "The Honest State of My Work",
     "url": "/blog/honest-state-of-my-work",
-    "date": "Dec 31, 2025",
+    "date": "Jan 1, 2026",
     "tags": "Build in Public Career Engineering",
     "desc": "An honest look at what's shipped, what's in progress, and why I'd rather show real progress than polished fiction."
   },
   {
     "title": "I Rebuilt My Portfolio From Scratch",
     "url": "/blog/building-my-portfolio",
-    "date": "Dec 31, 2025",
+    "date": "Jan 1, 2026",
     "tags": "HTML/CSS/JS Design System SEO Vercel Build Log",
     "desc": "How I rebuilt my portfolio from a single page into a multi-page ecosystem — every step, every mistake, every fix."
   },
   {
     "title": "My First Paying Client — Building LeadClear Journal's Landing Page",
     "url": "/blog/leadclear-client-story",
-    "date": "Dec 31, 2025",
+    "date": "Jan 1, 2026",
     "tags": "Client Work Landing Page Selar Systeme.io Vercel",
     "desc": "How I built LeadClear Journal's landing page for a paying client — the brief, the build, and the business outcome."
   },
   {
     "title": "Building NativityGuard",
     "url": "/blog/building-nativityguard",
-    "date": "Dec 31, 2024",
+    "date": "Jan 1, 2025",
     "tags": "Go React PostgreSQL Civic Tech",
     "desc": "How I designed the architecture of NativityGuard — a Go + React civic-tech platform for rural Nigerian security workflows."
   },
   {
     "title": "Why I Reach for Go for Real Backends",
     "url": "/blog/why-go-for-backends",
-    "date": "Dec 31, 2024",
+    "date": "Jan 1, 2025",
     "tags": "Go Python Backends",
     "desc": "Why I reach for Go for real backends — a practical decision framework between Go and Python."
   },
   {
     "title": "AI for Agriculture",
     "url": "/blog/ai-for-agriculture",
-    "date": "Dec 31, 2024",
+    "date": "Jan 1, 2025",
     "tags": "AI/ML PWA Agriculture",
     "desc": "Lessons from building Plant Assistant — AI for small-scale farmers, and why the ML model is the easy part."
   },
