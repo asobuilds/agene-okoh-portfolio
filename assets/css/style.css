@@ -21,8 +21,7 @@
 }
 [data-theme="dark"] {
   --bg: #0a0a0f; --bg-alt: rgba(255, 255, 255, 0.02); --bg-card: rgba(255, 255, 255, 0.03); --bg-elevated: rgba(255, 255, 255, 0.06);
-  --text: #ffffff; --text-muted: #a1a1aa; --text-dim: #71717a;
-  --border: rgba(255, 255, 255, 0.08); --border-strong: rgba(255, 255, 255, 0.15);
+  --text: #ffffff; --text-muted: #e4e4e7; --text-dim: #71717a;
   --accent: #60a5fa; --accent-hover: #93c5fd; --accent-soft: rgba(96, 165, 250, 0.12);
   --success: #4ade80; --success-soft: rgba(74, 222, 128, 0.12);
 }
@@ -139,20 +138,21 @@ strong { color: #ffffff; font-weight: 600; }
   min-height: 100vh;
   display: flex;
   align-items: center;
-  background-image: linear-gradient(to right, rgba(10, 10, 15, 0.95) 0%, rgba(10, 10, 15, 0.7) 50%, rgba(10, 10, 15, 0.3) 100%), url('../images/home-new.jpg');
-  background-attachment: fixed;
-  background-size: cover;
-  background-position: center top;
+  background: #0a0a0f;
   color: #ffffff;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
   padding: 120px 0 80px;
+}
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
 }
 .hero h1 {
   font-size: clamp(2rem, 5vw, 3.25rem);
   color: #ffffff;
   margin-bottom: 20px;
   line-height: 1.15;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
 .hero h1 .accent {
   color: var(--accent, #60a5fa);
@@ -163,7 +163,6 @@ strong { color: #ffffff; font-weight: 600; }
   max-width: 600px;
   margin-bottom: 32px;
   min-height: 1.8em;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
 .hero .hero-eyebrow {
   font-family: var(--font-mono);
@@ -173,7 +172,6 @@ strong { color: #ffffff; font-weight: 600; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
 .hero .hero-ctas {
   display: flex;
@@ -181,21 +179,20 @@ strong { color: #ffffff; font-weight: 600; }
   flex-wrap: wrap;
   margin-bottom: 0;
 }
-.hero .btn-secondary {
-  background: rgba(255, 255, 255, 0.15);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.3);
-  backdrop-filter: blur(8px);
-}
-.hero .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.25);
-  border-color: #ffffff;
-  color: #ffffff;
+.hero-image {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
 }
 @media (max-width: 768px) {
+  .hero .container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
   .hero {
-    background-attachment: scroll;
-    background-position: top center;
+    padding: 100px 0 60px;
   }
 }
 
