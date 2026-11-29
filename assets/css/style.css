@@ -229,14 +229,31 @@ strong { color: var(--text); font-weight: 600; }
 }
 @media (max-width: 768px) {
   .hero {
-    background-position: center top;
-  }
-  .hero-content {
-    max-width: 100%;
+    background-position: 85% center;
+    background-attachment: scroll;
+    min-height: 100vh;
     padding-top: 120px;
     padding-bottom: 40px;
   }
-}
+  .hero-content {
+    max-width: 100%;
+    padding: 0 20px;
+    padding-top: 0;
+  }
+  .hero h1 {
+    font-size: clamp(1.8rem, 8vw, 3rem);
+  }
+  .hero-sub {
+    font-size: 1rem;
+  }
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .hero-buttons .btn {
+    justify-content: center;
+  }
 }
 
 .typing-text { color: var(--accent); font-weight: 600; }

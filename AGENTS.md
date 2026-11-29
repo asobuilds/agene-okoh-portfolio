@@ -8,7 +8,7 @@ Static portfolio (vanilla HTML/CSS/JS, no framework, no bundler). A Node.js buil
 
 ```bash
 npm install                        # only for gray-matter + marked
-npm run build                     # node scripts/build-blog.js
+npm run build                      # node scripts/build-blog.js
 python3 -m http.server 8000       # local dev (or just open index.html)
 vercel --prod                     # deploy
 ```
@@ -29,13 +29,13 @@ Reads `blog/posts/*.md` → writes `blog/<slug>.html` for each post (including d
 Reads hardcoded `LEGACY_POST_FILES` list → extracts metadata only, **never overwrites** those HTML files.
 Generates: `blog/index.html`, `blog/search-index.json`, `feed.xml`, `sitemap.xml`.
 
-- New posts: add a `.md` file in `blog/posts/` with frontmatter (`title`, `date`, `category`, `tags`, `heroImage`, `draft`, `slug`, `author`, `description`).
+- New posts: add a `.md` file in `blog/posts/` with frontmatter (`title`, `date`, `category`, `tags`, `heroImage`, `draft`, `slug`, `author`, `description`). Tags can be a string or comma-separated list — the script normalizes them.
 - Legacy posts: the 8 hardcoded `.html` files in `blog/` are metadata-only. If you add a new legacy post, add it to `LEGACY_POST_FILES` in `scripts/build-blog.js`.
 
 ## Known issues
 
 - **Giscus placeholders** in `scripts/template.js`: `data-repo-id` and `data-category-id` read from `GISCUS_REPO_ID` / `GISCUS_CATEGORY_ID` env vars at build time. If unset, the comment section auto-hides via inline JS check. Set the env vars in Vercel to enable comments.
-- **`escapeXml` bug** in `scripts/build-blog.js` line 316-321: replacements use literal characters on the RHS instead of HTML entities (e.g. `&` → `&` instead of `&` → `&amp;`). This means XML in `feed.xml` is not properly escaped.
+- **`escapeXml` bug** in `scripts/build-blog.js` line 316-321: replacements use literal characters on the RHS instead of HTML entities (e.g. `&` → `&amp;` instead of `&` → `&`). This means XML in `feed.xml` is not properly escaped.
 - **`api/publish.js` line 82**: the `delete` block has inconsistent indentation (2 spaces vs 4). Cosmetic only but easy to miss when editing.
 
 ## Vercel env vars (all required for full functionality)
@@ -56,6 +56,7 @@ Generates: `blog/index.html`, `blog/search-index.json`, `feed.xml`, `sitemap.xml
 - `cleanUrls: true`, `trailingSlash: false`
 - `outputDirectory: "."` (the repo root is the static output)
 - Redirects: `/resume` and `/cv` → PDF; CommunityShield → NativityGuard
+- **Blog post rewrites**: `/rebuilding-with-agents` → `/blog/rebuilding-with-agents`; `/rebuilding-the-portfolio` → `/blog/rebuilding-the-portfolio`
 - Cache: 60s for CSS/JS, 1 year immutable for images
 
 ## Generated files (do not hand-edit)
@@ -79,3 +80,21 @@ scripts/build-blog.js + template.js   # blog build
 vercel.json         # deployment config
 health-check.ps1    # pre-deploy validation (Windows/PowerShell)
 ```
+
+## Mobile hero fix (recent)
+
+On screens `max-width: 768px`, the `.hero` background was cutting off the subject's face and text was overlapping the image. Fixed by:
+
+- `.hero { background-position: 85% center; background-attachment: scroll; min-height: 100vh; padding-top: 120px; }`
+- `.hero-content { max-width: 100%; padding: 0 20px; padding-top: 0; }`
+- `.hero h1 { font-size: clamp(1.8rem, 8vw, 3rem); }`
+- `.hero-sub { font-size: 1rem; }`
+- `.hero-buttons { flex-direction: column; align-items: stretch; gap: 12px; }`
+- `body { overflow-x: hidden; }` (already set, prevents horizontal scroll)
+- All grids (Bento, Projects, Testimonials) collapse to `grid-template-columns: 1fr` at 768px
+
+## CSS theme system
+
+- `[data-theme="dark"]` (default): `--bg: #0a0a0f`, `--bg-alt: rgba(255,255,255,0.02)`, `--bg-card: rgba(255,255,255,0.03)`, `--bg-elevated: rgba(255,255,255,0.06)`, `--text: #e4e4e7`, `--text-muted: #71717a`, `--accent: #2563eb`, `--border: rgba(255,255,255,0.08)`
+- `[data-theme="light"]`: `--bg: #ffffff`, `--bg-alt: rgba(255,255,255,0.02)`, `--bg-card: rgba(255,255,255,0.03)`, `--bg-elevated: rgba(255,255,255,0.06)`, `--text: #111111`, `--text-muted: #666666`, `--accent: #2563eb`, `--border: rgba(0,0,0,0.1)`
+- All components use `var(--variable)` — adding `[data-theme="light"]` to `<html>` switches to light mode. Theme persists in `localStorage` under key `theme`.
