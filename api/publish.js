@@ -82,10 +82,56 @@ export default async function handler(req, res) {
     }
   }
 
+  // Handle list
+  if (action === 'list') {
+    const token = process.env.GITHUB_TOKEN;
+    const repo = process.env.GITHUB_REPO;
+
+    if (!token || !repo) {
+      return res.status(500).json({ error: 'GITHUB_TOKEN or GITHUB_REPO environment variables are missing in Vercel.' });
+    }
+
+    try {
+      const ghResponse = await fetch(
+        `https://api.github.com/repos/${repo}/contents/blog/posts`,
+        {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github.v3+json',
+            'User-Agent': 'Vercel-Admin-Dashboard',
+          },
+        }
+      );
+
+      if (!ghResponse.ok) {
+        const errData = await ghResponse.json();
+        return res.status(ghResponse.status).json({
+          error: errData.message || 'Failed to list blog posts',
+        });
+      }
+
+      const files = await ghResponse.json();
+      const names = files
+        .filter(f => f.type === 'file' && f.name.endsWith('.md'))
+        .map(f => f.name);
+
+      return res.status(200).json({ success: true, posts: names });
+    } catch (error) {
+      return res.status(500).json({ error: error.message });
+    }
+  }
+
   // Handle delete
   if (action === 'delete') {
     if (!slug) {
       return res.status(400).json({ error: 'Slug is required' });
+    }
+
+    // Sanitize slug: strip .md extension if present, trim whitespace
+    const cleanSlug = slug.replace(/\.md$/, '').trim();
+    if (!cleanSlug) {
+      return res.status(400).json({ error: 'Slug is empty after sanitization' });
     }
 
     const token = process.env.GITHUB_TOKEN;
@@ -95,7 +141,7 @@ export default async function handler(req, res) {
       return res.status(500).json({ error: 'GITHUB_TOKEN or GITHUB_REPO environment variables are missing in Vercel.' });
     }
 
-    const filePath = `blog/posts/${slug}.md`;
+    const filePath = `blog/posts/${cleanSlug}.md`;
 
     try {
       // Step 1: Fetch the file's SHA
@@ -112,7 +158,9 @@ export default async function handler(req, res) {
       );
 
       if (getResponse.status === 404) {
-        return res.status(404).json({ error: 'Post not found' });
+        return res.status(404).json({
+          error: `File not found on GitHub: ${filePath}. Check the slug.`,
+        });
       }
       if (!getResponse.ok) {
         const errData = await getResponse.json();
@@ -133,7 +181,7 @@ export default async function handler(req, res) {
             'User-Agent': 'Vercel-Admin-Dashboard',
           },
           body: JSON.stringify({
-            message: `delete: remove blog post "${slug}"`,
+            message: `delete: remove blog post "${cleanSlug}"`,
             sha: sha,
             branch: 'main',
           }),

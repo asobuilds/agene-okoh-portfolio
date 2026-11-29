@@ -45,6 +45,10 @@
             <input type="text" id="delete-slug" placeholder="Enter post slug (e.g., my-work)">
             <button onclick="deletePost()" style="color: red;">Delete Post</button>
             <div id="delete-status" style="text-align: center; margin-top: 15px; font-weight: bold;"></div>
+            <hr style="border-color: #333; margin: 30px 0;">
+            <button onclick="listPosts()">Refresh Post List</button>
+            <div id="list-status" style="text-align: center; margin-top: 15px; font-weight: bold;"></div>
+            <ul id="post-list" style="list-style: none; padding: 0; margin-top: 15px;"></ul>
         </div>
     </div>
 
@@ -146,6 +150,53 @@
                     document.getElementById('delete-slug').value = '';
                 } else {
                     statusDiv.textContent = "Error: " + (result.error || "Failed to delete post.");
+                    statusDiv.style.color = "#ef4444";
+                }
+            } catch (err) {
+                statusDiv.textContent = "Error connecting to server.";
+                statusDiv.style.color = "#ef4444";
+            }
+        }
+        async function listPosts() {
+            const statusDiv = document.getElementById('list-status');
+            const listEl = document.getElementById('post-list');
+
+            statusDiv.textContent = "Loading posts...";
+            statusDiv.style.color = "#fff";
+            listEl.innerHTML = '';
+
+            const data = {
+                action: 'list',
+                password: document.getElementById('password').value
+            };
+
+            try {
+                const response = await fetch('/api/publish', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    statusDiv.textContent = result.posts.length + " post(s) found on GitHub.";
+                    statusDiv.style.color = "#22c55e";
+
+                    result.posts.forEach(filename => {
+                        const li = document.createElement('li');
+                        li.textContent = filename;
+                        li.style.cssText = 'padding: 4px 0; color: #ccc; font-family: monospace;';
+                        // Click to fill the delete-slug input
+                        li.style.cursor = 'pointer';
+                        li.title = 'Click to select this slug for deletion';
+                        li.addEventListener('click', () => {
+                            document.getElementById('delete-slug').value = filename.replace(/\.md$/, '');
+                        });
+                        listEl.appendChild(li);
+                    });
+                } else {
+                    statusDiv.textContent = "Error: " + (result.error || "Failed to list posts.");
                     statusDiv.style.color = "#ef4444";
                 }
             } catch (err) {
