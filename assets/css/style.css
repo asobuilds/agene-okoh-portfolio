@@ -242,19 +242,25 @@ strong { color: var(--text); font-weight: 600; }
     content: none;
   }
   .hero-content {
-    max-width: 85%;
-    padding: 24px;
-    padding-top: 0;
-    padding-left: 20px;
-    background: rgba(10, 10, 15, 0.85);
-    border-radius: 16px;
-    backdrop-filter: blur(8px);
+    max-width: 100%;
+    padding: 0 20px;
   }
   .hero h1 {
     font-size: clamp(2rem, 6vw, 3rem);
+    color: var(--text-primary);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    line-height: 1.1;
+  }
+  .hero h1[data-theme="light"] {
+    text-shadow: 0 2px 8px rgba(255,255,255,0.8);
   }
   .hero-sub {
     font-size: 1rem;
+    color: var(--text-primary);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  }
+  .hero-sub[data-theme="light"] {
+    text-shadow: 0 2px 8px rgba(255,255,255,0.8);
   }
   .hero-buttons {
     flex-direction: column;
