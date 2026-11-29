@@ -40,7 +40,10 @@
             <input type="text" id="tags" placeholder="Tags (comma separated)">
             <textarea id="content" rows="10" placeholder="Write your markdown content here..."></textarea>
             <button onclick="publish()">Publish Post</button>
-            <div id="publish-status" style="text-align: center; margin-top: 15px; font-weight: bold;"></div>
+            <hr style="border-color: #333; margin: 30px 0;">
+            <input type="text" id="delete-slug" placeholder="Enter post slug (e.g., my-work)">
+            <button onclick="deletePost()" style="color: red;">Delete Post</button>
+            <div id="delete-status" style="text-align: center; margin-top: 15px; font-weight: bold;"></div>
         </div>
     </div>
 
@@ -100,6 +103,48 @@
                     statusDiv.style.color = "#22c55e";
                 } else {
                     statusDiv.textContent = "Failed to publish. Check your password or GitHub token.";
+                    statusDiv.style.color = "#ef4444";
+                }
+            } catch (err) {
+                statusDiv.textContent = "Error connecting to server.";
+                statusDiv.style.color = "#ef4444";
+            }
+        }
+
+        async function deletePost() {
+            const statusDiv = document.getElementById('delete-status');
+            const slug = document.getElementById('delete-slug').value.trim();
+
+            if (!slug) {
+                statusDiv.textContent = "Enter a post slug to delete.";
+                statusDiv.style.color = "#ef4444";
+                return;
+            }
+
+            statusDiv.textContent = "Deleting...";
+            statusDiv.style.color = "#fff";
+
+            const data = {
+                action: 'delete',
+                password: document.getElementById('password').value,
+                slug: slug
+            };
+
+            try {
+                const response = await fetch('/api/publish', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    statusDiv.textContent = "Post deleted successfully! Vercel is rebuilding.";
+                    statusDiv.style.color = "#22c55e";
+                    document.getElementById('delete-slug').value = '';
+                } else {
+                    statusDiv.textContent = "Error: " + (result.error || "Failed to delete post.");
                     statusDiv.style.color = "#ef4444";
                 }
             } catch (err) {

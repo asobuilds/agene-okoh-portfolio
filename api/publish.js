@@ -16,7 +16,7 @@ export default async function handler(req, res) {
 
   // 1. Parse the body safely
   const body = parseBody(req);
-  const { action, password, title, date, category, tags, content } = body;
+  const { action, password, title, date, category, tags, content, slug } = body;
 
   // 2. Check Admin Password
   const adminPassword = process.env.ADMIN_PASSWORD;
@@ -79,8 +79,7 @@ export default async function handler(req, res) {
     }
   }
 
-if (action === 'delete') {
-    const slug = req.body.slug;
+  if (action === 'delete') {
     if (!slug) {
       return res.status(400).json({ error: 'Slug is required' });
     }
