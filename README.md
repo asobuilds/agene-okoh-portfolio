@@ -43,13 +43,15 @@ A **Node.js build step** processes blog posts using `gray-matter` (markdown fron
 - **Working contact funnel** — Formspree form + direct links (email, WhatsApp, LinkedIn, GitHub, X)
 - **Client-side search** — Fuse.js, indexes both posts and projects
 - **Reading experience** — estimated reading time, progress bar, sticky table of contents
-- **Comments** — Giscus (GitHub Discussions) on every post
+- **Comments** — Giscus (GitHub Discussions) on every post; hidden gracefully when `GISCUS_REPO_ID`/`GISCUS_CATEGORY_ID` env vars are not set
 - **Newsletter signup** — Buttondown
 - **RSS feed** — `feed.xml` at repo root
-- **Dark mode** — persists across pages
+- **Dark / Light mode toggle** — sun/moon button in navbar, persists via `localStorage` under key `theme`
 - **Terminal overlay** — `Ctrl + \``, 10+ commands
 - **SEO** — sitemap, robots, OpenGraph tags, Google Search Console verified
-- **Analytics** — Vercel Analytics (privacy-respecting)
+- **Analytics** — Vercel Insights (`/_vercel/insights/script.js`) on every page
+- **Auto-rebuild on publish** — Vercel Deploy Hook (`VERCEL_DEPLOY_HOOK_URL`) triggers instant build after GitHub commit
+- **Admin dashboard** — `/admin` with password-protected publish/delete/list of blog posts
 - **Health check** — `.\\health-check.ps1` before every deploy; ✅ ALL CLEAR means safe
 
 ---

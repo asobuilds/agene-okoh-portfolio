@@ -34,7 +34,7 @@ Generates: `blog/index.html`, `blog/search-index.json`, `feed.xml`, `sitemap.xml
 
 ## Known issues
 
-- **Giscus placeholders** in `scripts/template.js` line 78-80: `data-repo-id="YOUR_REPO_ID"` and `data-category-id="YOUR_CATEGORY_ID"` are not filled in. Comments will not render until these are set.
+- **Giscus placeholders** in `scripts/template.js`: `data-repo-id` and `data-category-id` read from `GISCUS_REPO_ID` / `GISCUS_CATEGORY_ID` env vars at build time. If unset, the comment section auto-hides via inline JS check. Set the env vars in Vercel to enable comments.
 - **`escapeXml` bug** in `scripts/build-blog.js` line 316-321: replacements use literal characters on the RHS instead of HTML entities (e.g. `&` → `&` instead of `&` → `&amp;`). This means XML in `feed.xml` is not properly escaped.
 - **`api/publish.js` line 82**: the `delete` block has inconsistent indentation (2 spaces vs 4). Cosmetic only but easy to miss when editing.
 
@@ -47,6 +47,9 @@ Generates: `blog/index.html`, `blog/search-index.json`, `feed.xml`, `sitemap.xml
 | `GITHUB_REPO` | `api/publish.js` |
 | `OAUTH_GITHUB_CLIENT_ID` | `api/auth.js` |
 | `OAUTH_GITHUB_CLIENT_SECRET` | `api/auth.js` |
+| `GISCUS_REPO_ID` | `scripts/template.js` (optional — hides comments if empty) |
+| `GISCUS_CATEGORY_ID` | `scripts/template.js` (optional — hides comments if empty) |
+| `VERCEL_DEPLOY_HOOK_URL` | `api/publish.js` (optional — triggers instant rebuild after publish) |
 
 ## Vercel config (`vercel.json`)
 

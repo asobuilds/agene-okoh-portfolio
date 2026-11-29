@@ -76,7 +76,20 @@ export default async function handler(req, res) {
         });
       }
 
-      return res.status(200).json({ success: true, message: 'Post published successfully!' });
+      // Trigger instant Vercel rebuild via Deploy Hook
+      const deployHookUrl = process.env.VERCEL_DEPLOY_HOOK_URL;
+      let deployStatus = 'skipped (no VERCEL_DEPLOY_HOOK_URL set)';
+      if (deployHookUrl) {
+        try {
+          const hookRes = await fetch(deployHookUrl, { method: 'POST' });
+          deployStatus = hookRes.ok ? 'triggered' : `failed (${hookRes.status})`;
+        } catch (e) {
+          deployStatus = `error: ${e.message}`;
+        }
+      }
+      console.log(`[publish] Deploy hook: ${deployStatus}`);
+
+      return res.status(200).json({ success: true, message: `Post published successfully! Vercel deploy: ${deployStatus}.` });
     } catch (error) {
       return res.status(500).json({ error: error.message });
     }
@@ -195,7 +208,20 @@ export default async function handler(req, res) {
         });
       }
 
-      return res.status(200).json({ success: true, message: 'Post deleted successfully!' });
+      // Trigger instant Vercel rebuild via Deploy Hook
+      const deployHookUrl = process.env.VERCEL_DEPLOY_HOOK_URL;
+      let deployStatus = 'skipped (no VERCEL_DEPLOY_HOOK_URL set)';
+      if (deployHookUrl) {
+        try {
+          const hookRes = await fetch(deployHookUrl, { method: 'POST' });
+          deployStatus = hookRes.ok ? 'triggered' : `failed (${hookRes.status})`;
+        } catch (e) {
+          deployStatus = `error: ${e.message}`;
+        }
+      }
+      console.log(`[delete] Deploy hook: ${deployStatus}`);
+
+      return res.status(200).json({ success: true, message: `Post deleted successfully! Vercel deploy: ${deployStatus}.` });
     } catch (error) {
       return res.status(500).json({ error: error.message });
     }
