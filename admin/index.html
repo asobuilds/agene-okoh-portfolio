@@ -5,52 +5,220 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | Agene Okoh</title>
     <style>
-        body { background-color: #0a0a0f; color: #fff; font-family: system-ui, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        .container { background: #111; padding: 40px; border-radius: 12px; width: 100%; max-width: 500px; border: 1px solid #333; max-height: 90vh; overflow-y: auto; }
-        h1 { text-align: center; margin-bottom: 20px; font-size: 24px; }
-        input, textarea, select { width: 100%; padding: 12px; margin-bottom: 15px; background: #0a0a0f; border: 1px solid #333; color: #fff; border-radius: 6px; box-sizing: border-box; font-family: inherit; }
-        button { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 16px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #0a0a0f;
+            color: #fff;
+            font-family: system-ui, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Login overlay */
+        #login-wrap {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0a0a0f;
+            z-index: 100;
+        }
+        #login-form {
+            background: #111;
+            padding: 40px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+        #login-form h1 { font-size: 20px; margin-bottom: 8px; }
+        #login-form p { color: #888; font-size: 14px; margin-bottom: 20px; }
+
+        /* Dashboard layout */
+        #editor {
+            display: none;
+            height: 100vh;
+            flex-direction: column;
+        }
+        #editor.active { display: flex; }
+
+        .dashboard-header {
+            background: #111;
+            border-bottom: 1px solid #333;
+            padding: 16px 24px;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 20px;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .col-create, .col-manage {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 24px;
+            overflow-y: auto;
+        }
+        .col-create h2, .col-manage h2 {
+            font-size: 16px;
+            margin-bottom: 16px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Form elements */
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            background: #0a0a0f;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+        textarea {
+            height: 300px;
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
         button:hover { background: #1d4ed8; }
-        #editor { display: none; }
-        .error { color: #ef4444; text-align: center; margin-top: 10px; display: none; }
+        button.btn-delete { background: #dc2626; }
+        button.btn-delete:hover { background: #b91c1c; }
+        button.btn-list { background: #374151; }
+        button.btn-list:hover { background: #4b5563; }
+
+        .status {
+            text-align: center;
+            margin-top: 12px;
+            font-weight: bold;
+            font-size: 13px;
+            min-height: 20px;
+        }
+        .section-divider {
+            border: none;
+            border-color: #333;
+            margin: 20px 0;
+        }
+
+        /* Post list */
+        #post-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 12px;
+        }
+        #post-list li {
+            padding: 6px 8px;
+            color: #ccc;
+            font-family: monospace;
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.15s;
+        }
+        #post-list li:hover {
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        .error {
+            color: #ef4444;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Responsive: stack columns on narrow screens */
+        @media (max-width: 700px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                overflow-y: auto;
+            }
+            .col-create, .col-manage {
+                overflow-y: visible;
+            }
+            body { overflow: auto; }
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Login Form -->
+
+    <!-- Login Overlay -->
+    <div id="login-wrap">
         <div id="login-form">
-            <h1>Agene Portfolio Admin</h1>
-            <p style="text-align: center; color: #888; margin-bottom: 20px;">Enter password to publish posts</p>
-            <input type="password" id="password" placeholder="Enter admin password">
+            <h1>Agene Admin Dashboard</h1>
+            <p>Enter password to access the dashboard</p>
+            <input type="password" id="password" placeholder="Admin password">
             <button onclick="login()">Login</button>
             <div id="login-error" class="error">Invalid password</div>
         </div>
+    </div>
 
-        <!-- Editor Form -->
-        <div id="editor">
-            <h1>Write a Post</h1>
-            <input type="text" id="title" placeholder="Post Title">
-            <input type="date" id="date">
-            <select id="category">
-                <option value="Engineering">Engineering</option>
-                <option value="Essay">Essay</option>
-                <option value="Build Log">Build Log</option>
-                <option value="AI">AI</option>
-            </select>
-            <input type="text" id="tags" placeholder="Tags (comma separated)">
-            <textarea id="content" rows="10" placeholder="Write your markdown content here..."></textarea>
-            <button onclick="publish()">Publish Post</button>
-            <div id="publish-status" style="text-align: center; margin-top: 15px; font-weight: bold;"></div>
-            <hr style="border-color: #333; margin: 30px 0;">
-            <input type="text" id="delete-slug" placeholder="Enter post slug (e.g., my-work)">
-            <button onclick="deletePost()" style="color: red;">Delete Post</button>
-            <div id="delete-status" style="text-align: center; margin-top: 15px; font-weight: bold;"></div>
-            <hr style="border-color: #333; margin: 30px 0;">
-            <button onclick="listPosts()">Refresh Post List</button>
-            <div id="list-status" style="text-align: center; margin-top: 15px; font-weight: bold;"></div>
-            <ul id="post-list" style="list-style: none; padding: 0; margin-top: 15px;"></ul>
-            <hr style="border-color: #333; margin: 30px 0;">
-            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="width: auto; padding: 8px 16px; font-size: 12px; background: #333; color: #ccc; text-align: center;">↑ Back to Top</button>
+    <!-- Dashboard -->
+    <div id="editor">
+        <div class="dashboard-header">Agene Admin Dashboard</div>
+        <div class="dashboard-grid">
+
+            <!-- Left Column: Create Post -->
+            <div class="col-create">
+                <h2>Create Post</h2>
+                <input type="text" id="title" placeholder="Post Title">
+                <input type="date" id="date">
+                <select id="category">
+                    <option value="Engineering">Engineering</option>
+                    <option value="Essay">Essay</option>
+                    <option value="Build Log">Build Log</option>
+                    <option value="AI">AI</option>
+                </select>
+                <input type="text" id="tags" placeholder="Tags (comma separated)">
+                <textarea id="content" placeholder="Write your markdown content here..."></textarea>
+                <button onclick="publish()">Publish Post</button>
+                <div id="publish-status" class="status"></div>
+            </div>
+
+            <!-- Right Column: Manage Posts -->
+            <div class="col-manage">
+                <h2>Manage Posts</h2>
+                <input type="text" id="delete-slug" placeholder="Enter post slug (e.g., my-work)">
+                <button onclick="deletePost()" class="btn-delete">Delete Post</button>
+                <div id="delete-status" class="status"></div>
+
+                <hr class="section-divider">
+
+                <button onclick="listPosts()" class="btn-list">Refresh Post List</button>
+                <div id="list-status" class="status"></div>
+                <ul id="post-list"></ul>
+            </div>
+
         </div>
     </div>
 
@@ -61,8 +229,6 @@
         async function login() {
             const password = document.getElementById('password').value;
             const errorDiv = document.getElementById('login-error');
-            
-            // Hide previous errors
             errorDiv.style.display = 'none';
 
             try {
@@ -73,8 +239,8 @@
                 });
 
                 if (response.ok) {
-                    document.getElementById('login-form').style.display = 'none';
-                    document.getElementById('editor').style.display = 'block';
+                    document.getElementById('login-wrap').style.display = 'none';
+                    document.getElementById('editor').classList.add('active');
                 } else {
                     errorDiv.style.display = 'block';
                 }
@@ -106,7 +272,7 @@
                 });
 
                 if (response.ok) {
-                    statusDiv.textContent = "Published successfully! Vercel is rebuilding your site.";
+                    statusDiv.textContent = "Published successfully! Vercel is rebuilding.";
                     statusDiv.style.color = "#22c55e";
                     document.getElementById('title').value = '';
                     document.getElementById('tags').value = '';
@@ -164,6 +330,7 @@
                 statusDiv.style.color = "#ef4444";
             }
         }
+
         async function listPosts() {
             const statusDiv = document.getElementById('list-status');
             const listEl = document.getElementById('post-list');
@@ -193,9 +360,6 @@
                     result.posts.forEach(filename => {
                         const li = document.createElement('li');
                         li.textContent = filename;
-                        li.style.cssText = 'padding: 4px 0; color: #ccc; font-family: monospace;';
-                        // Click to fill the delete-slug input
-                        li.style.cursor = 'pointer';
                         li.title = 'Click to select this slug for deletion';
                         li.addEventListener('click', () => {
                             document.getElementById('delete-slug').value = filename.replace(/\.md$/, '');
