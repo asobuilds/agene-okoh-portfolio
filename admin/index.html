@@ -22,6 +22,7 @@
     .tag-input { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     .tag-btn { padding: 6px 12px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; font-size: 0.75rem; font-weight: 500; cursor: add; }
     .tag-btn.remove { background: var(--bg-alt); color: var(--text); }
+    .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
   </style>
 </head>
 <body>
@@ -40,9 +41,11 @@
     <div class="admin-section" id="editorScreen">
       <h2>Publish New Post</h2>
       <form id="postForm">
-        <div class="form-control" id="titleInput" placeholder="Title"></div>
+        <div class="meta-row">
+          <div class="form-control" id="titleInput" placeholder="Title"></div>
+          <div class="form-control" id="categoryInput" placeholder="Category"></div>
+        </div>
         <div class="form-control" id="dateInput" type="date"></div>
-        <div class="form-control" id="categoryInput" placeholder="Category"></div>
         <div class="form-control" id="tagsInput" placeholder="Tags (comma-separated)"></div>
         <div class="post-field" id="contentEditor" contenteditable="true" placeholder="Write your blog post here... (use markdown format)"></div>
         <div class="tag-input" id="tagButtons"></div>
@@ -52,6 +55,11 @@
   </div>
 
   <script>
+    // Localhost exception - must test on live Vercel URL
+    if (window.location.hostname === 'localhost') {
+      alert('You must test the admin panel on the live Vercel URL.');
+    }
+  
     // Login handler - sends password to API for verification
     const loginBtn = document.getElementById('loginBtn');
     
@@ -67,7 +75,7 @@
           action: 'login',
           password: password
         })
-      });
+      };
       
       const data = await response.json();
       

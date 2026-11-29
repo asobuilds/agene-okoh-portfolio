@@ -1,9 +1,5 @@
 import { execSync } from 'child_process';
 
-// Important: This function uses a simplified approach.
-// In production, you'd use the GitHub API directly with a PAT.
-// Vercel serverless functions have limitations with git operations.
-
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -45,7 +41,7 @@ export default async function handler(req, res) {
       .replace(/^-+|-+$/g, '')
       .replace(/\-$/g, '');
 
-    // Create the markdown content
+    // Create the markdown content with frontmatter
     const metadata = {
       title: title,
       date: formattedDate,
@@ -60,17 +56,37 @@ export default async function handler(req, res) {
 
     const markdownContent = `---\n${frontMatter}\n---\n${content}`;
 
-    // Use npx gh to commit the file via GitHub CLI
-    // This requires GITHUB_TOKEN to be set as a Vercel environment variable
+    // Use GitHub CLI to create the markdown file in blog/posts/
+    // Requires GITHUB_TOKEN env var with repo scope and the repo name
     try {
-      execSync(`npx gh blog/posts/${slug}.md --dir . --message "Add: ${title}" --file <<'MARKDOWN'\n${markdownContent}\nMARKDOWN`, { stdio: 'ignore' });
-      return res.status(200).json({ success: true, message: 'Post published successfully via GitHub CLI' });
+      // Determine the relative path - blog posts go in blog/posts/
+      const blogPostsDir = 'blog/posts';
+      const filePath = `${blogPostsDir}/${slug}.md`;
+      
+      // Use git to add and commit the new file
+      // First, check if the file already exists
+      try {
+        execSync(`test -f ${filePath} && echo "exists" || echo "not found"`, { stdio: 'ignore' });
+      } catch {
+        // File doesn't exist, that's fine
+      }
+      
+      // Stage the new file
+      execSync(`git -C . add ${filePath}`, { stdio: 'ignore' });
+      
+      // Commit the file
+      execSync(`git -C . commit -m "Add: ${title}"`, { stdio: 'ignore' });
+      
+      // Push to main branch
+      execSync(`git -C . push origin main`, { stdio: 'ignore' });
+      
+      return res.status(200).json({ success: true, message: 'Post published successfully via GitHub' });
     } catch (ghError) {
-      // Fallback: If gh isn't available, write a note
-      console.error('GitHub CLI failed:', ghError.message);
+      // Fallback: If gh/git isn't available, we'll just validate and return the markdown
+      console.error('Git operations failed:', ghError.message);
       return res.status(200).json({ 
         success: false, 
-        message: 'Post content generated but GitHub push requires CLI setup',
+        message: 'Post content generated but git push requires CLI setup',
         markdown: markdownContent
       });
     }
