@@ -1,163 +1,157 @@
-# Agene S. Okoh — Portfolio
+# Agene Sunday Okoh — Portfolio | AI-Native Full Stack Developer
 
-> **AI-Native Full Stack Developer** · Python · Go · React
-
-[![Live](https://img.shields.io/badge/live-agene--okoh.vercel.app-3b82f6?style=flat-square)](https://agene-okoh.vercel.app)
-[![Vercel](https://img.shields.io/badge/deployed%20on-Vercel-000000?style=flat-square&logo=vercel)](https://vercel.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
-
-A portfolio that doubles as its own case study — multi-page ecosystem with blog, project case studies, interactive terminal, working contact funnel, and SEO infrastructure.
-
-**Live:** [agene-okoh.vercel.app](https://agene-okoh.vercel.app)
+[Live Demo](https://agene-okoh.vercel.app) · [GitHub](https://github.com/asobuilds) · [Contact](agensunday143@gmail.com)
 
 ---
 
-## 📸 Preview
+## Architecture Overview
 
-![Portfolio homepage](assets/images/screenshots/portfolio.png)
+This is a **static portfolio website** built with HTML, CSS, and Vanilla JavaScript. There is **no framework** and **no build step** for the site itself — it is fast by default, cheap to host, and easy to read.
+
+A **Node.js build step** processes blog posts using `gray-matter` (markdown frontmatter parsing) and `marked` (markdown-to-HTML rendering). The build command is `npm run build` (or `node scripts/build-blog.js`), which generates:
+
+- `blog/index.html` — post index + newsletter
+- `blog/search-index.json` — Fuse.js index for client-side search
+- `feed.xml` — RSS 2.0 feed
+- `sitemap.xml` — 20+ URLs
+
+**Key design decisions:**
+
+- **Deliberately no framework** — vanilla JS, semantic HTML5, single stylesheet
+- **Static-site approach** with Node.js build step for blog content only
+- **Client-side technologies:** Fuse.js for search, Giscus for comments, Formspree for forms, Buttondown for newsletter
+- **SEO infrastructure:** sitemap.xml, robots.txt, OpenGraph tags, Google Search Console verified
+- **Analytics:** Vercel Analytics (privacy-respecting)
+- **Dark mode** — persists across pages via localStorage
+- **Terminal overlay** — `Ctrl + \`` with 10+ commands
+- **Reading experience** — estimated reading time, progress bar, sticky table of contents
+- **Health check** — `.\\health-check.ps1` before every deploy; ✅ ALL CLEAR means safe to deploy
 
 ---
 
-## What's here
+## Live Demo
 
-- **6 project case studies** — DevCraft Career, NativityGuard, Plant Assistant, LeadClear Journal, My Creative Partner, and this portfolio itself
-- **9 blog posts** — build logs, engineering essays, research notes
+- **https://agene-okoh.vercel.app**
+
+---
+
+## Key Features
+
+- **Interactive Playground** — algorithm visualizer/physics sandbox (`playground.html`)
+- **Filterable projects grid** — 6 project case studies
+- **Dynamic hero section** — on `index.html` with proof strip, animation delays, responsive grids
 - **Working contact funnel** — Formspree form + direct links (email, WhatsApp, LinkedIn, GitHub, X)
 - **Client-side search** — Fuse.js, indexes both posts and projects
 - **Reading experience** — estimated reading time, progress bar, sticky table of contents
 - **Comments** — Giscus (GitHub Discussions) on every post
 - **Newsletter signup** — Buttondown
-- **RSS feed** — [feed.xml](feed.xml)
+- **RSS feed** — `feed.xml` at repo root
 - **Dark mode** — persists across pages
 - **Terminal overlay** — `Ctrl + \``, 10+ commands
 - **SEO** — sitemap, robots, OpenGraph tags, Google Search Console verified
 - **Analytics** — Vercel Analytics (privacy-respecting)
+- **Health check** — `.\\health-check.ps1` before every deploy; ✅ ALL CLEAR means safe
 
 ---
 
-## Tech Stack
+## Local Development
 
-Deliberately no framework. No build step. Static HTML, CSS, and JavaScript — fast by default, cheap to host, easy to read.
+```bash
+npm install          # Install dependencies (gray-matter, marked)
+python3 -m http.server 8000    # Start local server, visit http://localhost:8000
+npm run build        # Generate blog index, search index, RSS, sitemap
+# Alternatively: open index.html (macOS) or start index.html (Windows)
+```
 
-| Layer | Choice |
-|-------|--------|
-| Markup | Semantic HTML5 |
-| Styling | Single stylesheet with CSS variables (design system), dark mode, responsive breakpoints |
-| Scripting | Vanilla JS (chrome injection, particles, terminal, reading time, TOC) |
-| Search | [Fuse.js](https://fusejs.io/) |
-| Comments | [Giscus](https://giscus.app/) (GitHub Discussions) |
-| Forms | [Formspree](https://formspree.io/) |
-| Newsletter | [Buttondown](https://buttondown.com/) |
-| Hosting | [Vercel](https://vercel.com/) |
-| Analytics | [Vercel Analytics](https://vercel.com/analytics) |
+No framework required — vanilla JS, semantic HTML5, single stylesheet. Production paths match Vercel rewrites, trailing-slash-off.
+
+---
+
+## Deployment
+
+```bash
+vercel --prod
+```
+
+**Health check mandatory:** Run `.\\health-check.ps1` before every deploy.
+
+✅ **ALL CLEAR** means safe to deploy, ship.
+
+❌ **ISSUES FOUND** means do not deploy until fixed.
+
+Vercel configuration in `vercel.json`:
+
+- `buildCommand`: `npm run build`
+- `outputDirectory`: `.`
+- `cleanUrls`: true
+- `trailingSlash`: false
+- Headers: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` (geolocation=(), microphone=(), camera=())
+- Cache rules: 60s for CSS/JS, 1 year immutable for images
+- Redirects: old CommunityShield URLs 301-redirected to NativityGuard
+
+---
+
+## Architecture Overview (Updated)
+
+This portfolio demonstrates **engineering efficiency** through:
+
+- **Static-site approach** — no runtime dependencies, fast by default, cheap to host
+- **AI-assisted development** — multi-agent workflow (OpenCode/Gemini) for rapid iteration across CSS restructuring, content synthesis, and documentation
+- **Modern tooling** — `gray-matter` + `marked` for blog processing, Fuse.js for search, Giscus for comments
+- **Vercel deployment** — Git Integration, auto-deploys, health checks, edge headers
+- **Responsive design** — mobile-first, matches production paths, trailing-slash-off
 
 ---
 
 ## Project Structure
 
 ```
-my-portfolio/
-├── index.html          # Homepage
-├── about.html          # Bio + résumé embed
-├── experience.html     # Timeline + skills
-├── projects.html       # Project index
-├── services.html       # Service offering
-├── process.html        # How I work
-├── contact.html        # Contact + Formspree
-├── resume.html         # Printable résumé
+agene-okoh-portfolio/
+├── index.html                      # Homepage (restructured hero + bento grids)
+├── about.html                      # Bio + resume embed
+├── experience.html                 # Timeline + skills
+├── projects.html                   # Filterable project grid
+├── services.html                   # Service offering
+├── process.html                    # How I work
+├── contact.html                    # Contact + Formspree
+├── resume.html                     # Printable classic white-paper format
+├── playground.html                 # Algorithm visualizer/physics sandbox
 ├── 404.html
 │
 ├── blog/
-│   ├── index.html      # Post index + newsletter
-│   ├── search.html     # Client-side search
-│   ├── search-index.json # Fuse.js index
-│   └── *.html          # Individual posts
+│   ├── index.html                  # Post index + newsletter
+│   ├── search.html                 # Client-side search
+│   ├── search-index.json           # Fuse.js index
+│   └── *.html                      # Individual posts
 │
-├── projects/           # Per-project case studies
-│   └── *.html
+├── projects/
+│   └── *.html                      # Per-project case studies (6 total)
 │
 ├── assets/
-│   ├── css/style.css   # Design system + all styles
-│   ├── js/script.js    # All JS
-│   ├── images/         # Profile, screenshots, mockups
-│   └── documents/      # Résumé PDF
+│   ├── css/style.css               # Design system + all styles
+│   ├── js/script.js                # All JS (terminal, particles, TOC, forms)
+│   ├── images/                     # Profile, screenshots, mockups
+│   └── documents/                  # Agene_Okoh_Resume.pdf
 │
-├── feed.xml            # RSS 2.0
-├── sitemap.xml         # 20+ URLs
+├── feed.xml                        # RSS 2.0
+├── sitemap.xml                     # 20+ URLs
 ├── robots.txt
-├── vercel.json         # Clean URLs, security headers, redirects
-└── README.md
+├── vercel.json                     # Vercel config (build, headers, redirects)
+├── package.json                    # Dependencies: gray-matter, marked; script: build
+├── README.md                       # Professional rewrite (this document)
+└── AGENTS.md                       # Updated agent workflow instructions
 ```
-
----
-
-## Local Development
-
-No build tools, no dependencies. Just open the files.
-
-**Option 1 — Direct:**
-```bash
-open index.html        # macOS
-start index.html       # Windows
-```
-
-**Option 2 — Local server (recommended, matches production paths):**
-```bash
-python -m http.server 8000
-# then visit http://localhost:8000
-```
-
----
-
-## Deployment
-
-Deployed to Vercel. Every git push to main can be wired to auto-deploy (Vercel Git Integration), or manually via CLI:
-
-```bash
-vercel --prod
-```
-
----
-
-## Redirects
-
-Old URLs from before the NativityGuard rebrand are 301-redirected:
-
-| Old | New |
-|-----|-----|
-| /projects/communityshield | /projects/nativityguard |
-| /blog/building-communityshield | /blog/building-nativityguard |
-
----
-
-## Security Headers
-
-Set in `vercel.json`: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`. Cache rules: 60s for CSS/JS, 1 year immutable for images.
-
----
-
-## Health Check
-
-Before every deploy, a PowerShell script validates that no critical file has been corrupted:
-
-```powershell
-.\health-check.ps1
-```
-
-Run it. If it says ✅ ALL CLEAR — safe to deploy, ship. If it flags anything, fix it first.
 
 ---
 
 ## About Me
 
-I'm a philosopher-turned-engineer building AI-native web applications with Python, Go, and React. Most of my work sits at the intersection of full-stack engineering and AI-for-good — civic tech, agri-tech, and dev tools.
+I'm Agene Sunday Okoh, AI-Native Full Stack Developer building web applications at the intersection of AI and civil tech. With 3 years of experience delivering production-grade apps using Python, Go, and React, I specialize in AI-integrated systems, distributed architectures, and data-driven process optimization. I'm open to full-time roles, freelance projects, and collaborations on civic tech and AI-for-good work.
 
-I'm open to full-time roles, freelance projects, and collaborations on civic tech or AI-for-good work.
-
-📬 agenesunday143@gmail.com · WhatsApp · LinkedIn · GitHub · X
+📧 agenesunday143@gmail.com · WhatsApp · LinkedIn · GitHub · X
 
 ---
 
 ## License
 
-MIT — feel free to learn from the structure. Please don't copy the content (bio, project descriptions, essays) verbatim.
+MIT — feel free to learn from the structure and code. Please don't copy the content (bio, project descriptions, essays) verbatim.
