@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="" />
+  <title>The Multi-Agentic Rebuild: How I Rebuilt My Portfolio in One Day — Agene S. Okoh</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="alternate" type="application/rss+xml" title="Agene S. Okoh — Build Log" href="/feed.xml" />
+</head>
+<body data-page="blog" data-depth="1">
+  <main class="page" id="main">
+    <article class="section container fade-in">
+      <div class="section-header">
+        <div class="section-eyebrow">Jan 29, 2026 · Engineering · 4 min read</div>
+        <h1>The Multi-Agentic Rebuild: How I Rebuilt My Portfolio in One Day</h1>
+        <p style="font-size: 1.1rem; color: var(--text-muted);"></p>
+        <div class="tags" style="margin-top: 20px;">
+          <span class="tag">AI</span><span class="tag">OpenCode</span><span class="tag">Engineering</span><span class="tag">Workflow</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 24px;"><img src="..//images/hero-wide.jpg" alt="The Multi-Agentic Rebuild: How I Rebuilt My Portfolio in One Day" style="width:100%;border-radius:var(--radius);" /></div>
+      <div class="card" style="margin-bottom: 24px;"><h1>The Multi-Agentic Rebuild: How I Rebuilt My Portfolio in One Day</h1>
+<h2>Building with AI Agents</h2>
+<p>They say you can&#39;t make an omelet without breaking eggs. But rebuilding your entire portfolio website in a single day using only AI agents? That requires something closer to a miracle—or at least, a very strict workflow.</p>
+<h2>The Setup: OpenCode + Gemini</h2>
+<p>It started with a simple goal: update the portfolio&#39;s CSS grids, fix the About page spacing, and create a proper resume system. What followed was a journey through CSS specificity wars, broken layouts, favicon 404s, and the very real struggle of getting AI to execute pixel-perfect changes without hallucinating.</p>
+<h2>The Workflow: Recon → Plan → Execute</h2>
+<p>The key to pulling this off was the <strong>Recon → Plan → Execute</strong> pattern across three agents per section. Rather than having one agent try to do everything (which leads to context overflow and contradictory changes), we split the work:</p>
+<ul>
+<li><strong>Agent 1 (Recon):</strong> Inspect the codebase, document current states, identify pain points</li>
+<li><strong>Agent 2 (Plan):</strong> Create detailed implementation plans based on the reconnaissance</li>
+<li><strong>Agent 3 (Execute):</strong> Actually make the changes</li>
+</ul>
+<p>This division of labor meant that no single agent needed to hold the entire system in context at once. Each agent could focus on their specific domain while maintaining awareness of the bigger picture through the shared documentation (<code>recon-*.md</code>, <code>plan-*.md</code>).</p>
+<h2>What Broke (And How We Fixed It)</h2>
+<h3>The About Page Spacing</h3>
+<p>The About page had too much empty space at the top and bottom. The root cause was <code>section</code> padding set to <code>clamp(64px, 8vw, 104px)</code>—far too generous for a portfolio that already has a dark navigation bar. We reduced it to <code>clamp(40px, 6vw, 80px)</code>, which instantly brought the &quot;About Me&quot; title closer to the navbar and eliminated the awkward bottom void.</p>
+<p>We also changed <code>.about-grid</code> from <code>align-items: center</code> (which was vertically centering the text and image, making the text look &quot;pushed down&quot;) to <code>align-items: start</code>, which aligned everything to the top of the grid while keeping text and image side-by-side on desktop.</p>
+<h3>The Testimonial &amp; Writing Grids</h3>
+<p>The &quot;What People Say&quot; and &quot;Latest Writing&quot; sections were using 3-card columns with <code>backdrop-filter: blur(16px)</code>, <code>border-radius: 0</code>, and <code>box-shadow: none</code>. We removed the remaining visual noise and created clean dark grids that collapse on mobile <code>&lt;768px</code>:</p>
+<ul>
+<li><strong>Grid pattern:</strong> <code>grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px</code></li>
+<li><strong>Testimonial cards</strong> with <code>background: rgba(255,255,255,0.03)</code>, <code>border: 1px solid rgba(255,255,255,0.1)</code>, <code>border-radius: 20px</code></li>
+<li><strong>Writing cards</strong> with identical styling; links styled as buttons with hover effects</li>
+<li><strong>Footer</strong> updated to <code>#050505</code> with <code>border-top: 1px solid rgba(255,255,255,0.1)</code></li>
+</ul>
+<h3>The Resume System</h3>
+<p>The old resume PDF was outdated and contained a false name (&quot;CommunityShield&quot;). We:</p>
+<ol>
+<li>Created a new <code>resume.html</code> with synthesized CV data</li>
+<li>Wrote <code>assets/css/resume.css</code> for print-friendly A4 styling with <code>@media print</code> rules</li>
+<li>Updated <code>about.html</code> to link to the new HTML resume (with <code>target=&quot;_blank&quot;</code>)</li>
+<li>Copied the PDF file to <code>assets/Agene_Okoh_Resume.pdf</code> for backward compatibility</li>
+<li>Added &quot;NativityGuard.com&quot; as the project name (replacing the old name)</li>
+</ol>
+<h2>New Features Launched</h2>
+<ul>
+<li><strong>Dark theme</strong> across all sections with distinct footer aesthetic</li>
+<li><strong>Dynamic Hero section</strong> on the homepage with proof strip and bento grid layouts</li>
+<li><strong>Bento grid</strong> restructuring — 2-column layout (sidebar + content) that stacks on mobile</li>
+<li><strong>Admin Dashboard</strong> for blog management (login + rich text editor)</li>
+<li><strong>New publishing workflow</strong> via API endpoint that creates <code>.md</code> files in <code>blog/posts/</code></li>
+<li><strong>Favicon</strong> — SVG favicon added to fix 404 errors</li>
+</ul>
+<h2>The Admin Dashboard</h2>
+<p>We also built an Admin Dashboard at <code>/admin/</code> with:</p>
+<ul>
+<li><strong>Login screen</strong> (password-protected)</li>
+<li><strong>Rich text editor</strong> with fields: Title, Date, Category, Tags, and content area</li>
+<li><strong>Publish Post</strong> button that sends content to a serverless API function</li>
+<li>The API uses the GitHub API (via Personal Access Token stored in Vercel Environment Variables) to create a new <code>.md</code> file inside <code>blog/posts/</code>, which triggers an automatic Vercel rebuild</li>
+</ul>
+<h2>Key Takeaways</h2>
+<ol>
+<li><p><strong>Strict workflow pays off:</strong> The Recon → Plan → Execute pattern across multiple agents prevented the kind of context switching that leads to CSS regressions and layout breaks.</p>
+</li>
+<li><p><strong>Documentation is the glue:</strong> Every change was recorded in <code>recon-*.md</code> and <code>plan-*.md</code> files, which meant we could iterate without losing track of what was changed and why.</p>
+</li>
+<li><p><strong>AI-assisted doesn&#39;t mean AI-autonomous:</strong> Each agent had a specific scope and deliverables. The human (you) retained final approval on all design decisions.</p>
+</li>
+<li><p><strong>Portfolio as living document:</strong> This isn&#39;t a one-time rebuild. The new Admin Dashboard and publishing workflow mean this portfolio can evolve continuously — new posts, new projects, new features — without needing to touch raw HTML/CSS for every update.</p>
+</li>
+</ol>
+<h2>Looking Forward</h2>
+<p>The next phases include:</p>
+<ul>
+<li>Enhancing the Admin Dashboard with richer text editing (markdown preview, image upload)</li>
+<li>Adding post scheduling and draft status</li>
+<li>Integrating with the existing CMS (Decap/Capture) if desired</li>
+<li>More detailed analytics on post performance</li>
+<li>Continuing the agentic workflow for future feature additions</li>
+</ul>
+<hr>
+<p><em>This post itself was written using the multi-agent workflow described herein. The struggles (Vercel caching, broken CSS grids, fighting with AI hallucinations) are real, but the structured approach made it possible to overcome them in a single day.</em></p>
+<p><em>— Agene Sunday Okoh, AI-Native Full Stack Developer</em></p>
+</div>
+
+      <div class="card" style="margin: 24px 0; padding: 28px; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;">
+        <h3 style="margin-bottom: 8px;">Enjoying this?</h3>
+        <p style="margin-bottom: 16px;">Get new build logs and essays straight to your inbox. One email when I publish.</p>
+        <form action="https://buttondown.com/api/emails/embed-subscribe/agene" method="post" style="display:flex; gap:8px; flex-wrap:wrap; max-width:100%;">
+          <input type="email" name="email" placeholder="you@example.com" required style="flex:1; min-width:200px;" />
+          <input type="hidden" value="1" name="embed" />
+          <button type="submit" class="btn btn-primary" style="white-space:nowrap;">Subscribe</button>
+        </form>
+      </div>
+
+      <div class="giscus-wrapper">
+        <h3>Join the discussion</h3>
+        <p>Comments are powered by GitHub Discussions. Sign in with your GitHub account to reply.</p>
+        <script src="https://giscus.app/client.js"
+          data-repo="asobuilds/asobuilds.github.io"
+          data-repo-id="YOUR_REPO_ID"
+          data-category="Announcements"
+          data-category-id="YOUR_CATEGORY_ID"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="preferred_color_scheme"
+          data-lang="en"
+          crossorigin="anonymous"
+          async>
+        </script>
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 32px;">
+        <a href="../projects.html" class="btn btn-primary">See all projects →</a>
+        <a href="../contact.html" class="btn btn-secondary">Get in touch →</a>
+        <a href="index.html" class="btn btn-ghost">← All writing</a>
+      </div>
+    </article>
+  </main>
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

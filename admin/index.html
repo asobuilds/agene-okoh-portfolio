@@ -3,10 +3,168 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Content Manager — Agene S. Okoh</title>
-  <link rel="stylesheet" href="https://unpkg.com/decap-cms@^3.1.0/dist/main.css" />
+  <title>Admin Dashboard — Agene Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    /* Admin-specific overrides */
+    .admin-panel { max-width: 800px; margin: 40px auto; padding: 32px; }
+    .login-card { max-width: 400px; margin: 0 auto; padding: 40px 32px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-card); }
+    .login-card h2 { text-align: center; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text); }
+    .login-card p { text-align: center; color: var(--text-muted); margin-bottom: 32px; }
+    .admin-section { display: none; }
+    .admin-section.active { display: block; }
+    .form-control { width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-alt); color: var(--text); font-family: var(--font-mono); font-size: 1rem; margin-bottom: 16px; }
+    .form-control:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .btn-primary { width: 100%; padding: 12px 24px; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .post-field { min-height: 200px; margin-bottom: 16px; }
+    .tag-input { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .tag-btn { padding: 6px 12px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; font-size: 0.75rem; font-weight: 500; cursor: add; }
+    .tag-btn.remove { background: var(--bg-alt); color: var(--text); }
+  </style>
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.1.0/dist/decap-cms.js"></script>
+  <div class="admin-panel">
+    <!-- Login Screen -->
+    <div class="login-card" id="loginScreen">
+      <h2>Agene Portfolio Admin</h2>
+      <p>Enter password to publish posts</p>
+      <input type="password" id="passwordInput" class="form-control" placeholder="Enter admin password" />
+      <div style="text-align: center; margin-top: 24px;">
+        <button class="btn-primary" id="loginBtn">Login</button>
+      </div>
+    </div>
+
+    <!-- Editor Screen -->
+    <div class="admin-section" id="editorScreen">
+      <h2>Publish New Post</h2>
+      <form id="postForm">
+        <div class="form-control" id="titleInput" placeholder="Title"></div>
+        <div class="form-control" id="dateInput" type="date"></div>
+        <div class="form-control" id="categoryInput" placeholder="Category"></div>
+        <div class="form-control" id="tagsInput" placeholder="Tags (comma-separated)"></div>
+        <div class="post-field" id="contentEditor" contenteditable="true" placeholder="Write your blog post here... (use markdown format)"></div>
+        <div class="tag-input" id="tagButtons"></div>
+        <button type="submit" class="btn-primary" style="margin-top: 24px;">Publish Post</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Login handler - sends password to API for verification
+    const loginBtn = document.getElementById('loginBtn');
+    
+    loginBtn.addEventListener('click', async () => {
+      const password = document.getElementById('passwordInput').value;
+      
+      const response = await fetch('/api/publish', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          action: 'login',
+          password: password
+        })
+      });
+      
+      const data = await response.json();
+      
+      if (response.ok && data.success) {
+        sessionStorage.setItem('isAdmin', 'true');
+        loginScreen.classList.add('hidden');
+        editorScreen.classList.add('active');
+        // Initialize tag buttons
+        initTagButtons();
+      } else {
+        alert('Authentication failed. Please try again.');
+      }
+    });
+    
+    // Initialize tag buttons from comma-separated tags
+    function initTagButtons() {
+      const tagsInput = document.getElementById('tagsInput');
+      const tagButtons = document.getElementById('tagButtons');
+      const tags = tagsInput.value.split(',').map(t => t.trim()).filter(t => t);
+      tagButtons.innerHTML = '';
+      tags.forEach(tag => {
+        const btn = document.createElement('button');
+        btn.className = 'tag-btn';
+        btn.textContent = tag;
+        btn.onclick = () => {
+          // Remove tag
+          btn.classList.add('remove');
+          setTimeout(() => btn.remove(), 300);
+        };
+        tagButtons.appendChild(btn);
+      });
+    }
+    
+    // Handle form submission
+    document.getElementById('postForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const isAdmin = sessionStorage.getItem('isAdmin');
+      
+      const title = document.getElementById('titleInput').value.trim();
+      const date = document.getElementById('dateInput').value;
+      const category = document.getElementById('categoryInput').value.trim();
+      const tagsInput = document.getElementById('tagsInput').value;
+      const tags = tagsInput.split(',').map(t => t.trim()).filter(t => t).join(', ');
+      const content = document.getElementById('contentEditor').innerHTML;
+      
+      if (!title || !content) {
+        alert('Please fill in title and content');
+        return;
+      }
+      
+      // Show loading state
+      const submitBtn = e.submitter;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Publishing...';
+      
+      // Build the payload - include isAdmin flag if authenticated
+      const payload = {
+        title,
+        date,
+        category,
+        tags,
+        content
+      };
+      
+      // Include isAdmin flag if user is authenticated
+      if (isAdmin === 'true') {
+        payload.isAdmin = true;
+      }
+      
+      // Send to API
+      const apiResponse = await fetch('/api/publish', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload)
+      });
+      
+      const apiData = await apiResponse.json();
+      
+      // Hide loading state
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Publish Post';
+      
+      if (apiResponse.ok && apiData.success) {
+        alert('Post published successfully! Vercel will rebuild automatically.');
+        document.getElementById('postForm').reset();
+        // Optionally reset isAdmin or keep it
+      } else {
+        const errorMsg = apiData.error || 'Failed to publish post';
+        alert('Error: ' + errorMsg);
+      }
+    });
+    
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', initTagButtons);
+  </script>
 </body>
 </html>

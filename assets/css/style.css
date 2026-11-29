@@ -110,8 +110,8 @@ strong { color: #ffffff; font-weight: 600; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; transition: all var(--transition); white-space: nowrap; border: 1px solid transparent; }
 .btn-primary { background: var(--accent); color: #fff; box-shadow: none; }
 .btn-primary:hover { background: var(--accent-hover); color: #fff; transform: translateY(-1px); box-shadow: none; }
-.btn-secondary { background: var(--bg-card); color: var(--text); border-color: var(--border-strong); }
-.btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.btn-secondary { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 0.88rem; }
+.btn-secondary:hover { background: var(--accent-hover); color: #fff; transform: translateY(-1px); }
 .btn-ghost { color: var(--text-muted); padding: 8px 12px; }
 .btn-ghost:hover { color: var(--accent); background: var(--accent-soft); }
 .btn svg { width: 16px; height: 16px; }
