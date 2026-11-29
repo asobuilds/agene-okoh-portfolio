@@ -230,7 +230,10 @@ strong { color: var(--text); font-weight: 600; }
 @media (max-width: 768px) {
   .hero {
     position: relative;
-    background: url('../images/home-page.png') center center / cover no-repeat;
+    background-image: url('../images/home-page.png');
+    background-size: cover;
+    background-position: 85% center;
+    background-repeat: no-repeat;
     min-height: 100vh;
     padding-top: 120px;
     padding-bottom: 40px;
