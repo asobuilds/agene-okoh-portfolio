@@ -313,7 +313,11 @@ strong { color: var(--text); font-weight: 600; }
 .services-grid { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 20px; }
 @media (max-width: 768px) {
   .services-grid { grid-template-columns: 1fr; gap: 16px; }
-  .service-card { max-width: 400px; margin: 0 auto; }
+  .service-card { max-width: 400px; margin: 0 auto; display: flex; flex-direction: column; transition: all var(--transition); }
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
 }
 .service-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 18px; }
 .service-card:nth-child(1) .service-icon { color: #3b82f6; }   /* blue */
