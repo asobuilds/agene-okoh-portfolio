@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="" />
+  <title>Rebuilding My Portfolio with AI Agents: The Full Story — Agene S. Okoh</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="alternate" type="application/rss+xml" title="Agene S. Okoh — Build Log" href="/feed.xml" />
+</head>
+<body data-page="blog" data-depth="1">
+  <main class="page" id="main">
+    <article class="section container fade-in">
+      <div class="section-header">
+        <div class="section-eyebrow">Nov 29, 2026 · Engineering · 8 min read</div>
+        <h1>Rebuilding My Portfolio with AI Agents: The Full Story</h1>
+        <p style="font-size: 1.1rem; color: var(--text-muted);"></p>
+        <div class="tags" style="margin-top: 20px;">
+          <span class="tag">AI</span><span class="tag">OpenCode</span><span class="tag">Workflow</span><span class="tag">React</span><span class="tag">Go</span><span class="tag">Vercel</span>
+        </div>
+      </div>
+
+      
+      <div class="card" style="margin-bottom: 24px;"><h1>Rebuilding My Portfolio with AI Agents: The Full Story</h1>
+<h2>The Old Portfolio Was Dead on Arrival</h2>
+<p>I had been running the same portfolio since 2024 — a single-page, light-themed site with a hero section, a project grid, and a blog that was essentially an afterthought. The code was a mess of inline styles, hardcoded color values, and no design system. The blog posts were hand-rolled HTML files with no build pipeline, no search, and no RSS feed. Deploying a new post meant manually writing an HTML file, pushing it to GitHub, and hoping Vercel picked it up.</p>
+<p>The real problem wasn&#39;t just the code. It was the <em>process</em>. Every time I wanted to update the site — fix a broken link, add a project, tweak the hero section — I had to open the repo, dig through 800-line HTML files, and hope I didn&#39;t break something. The site had no separation between content and presentation. The blog was embedded in the page structure, not generated from source.</p>
+<p>I knew I wanted to rebuild it. What I didn&#39;t know was that I would spend an entire day doing it with AI agents and come out the other side with a site that&#39;s faster, more maintainable, and significantly more powerful than the one I started with.</p>
+<h2>The Multi-Agentic Workflow: Recon → Plan → Execute</h2>
+<p>The core methodology I used was a three-agent pattern that I&#39;ve since formalized as <strong>Recon → Plan → Execute</strong>. Each agent has a single, narrow responsibility:</p>
+<p><strong>Agent 1 — Recon.</strong> This agent reads the codebase. It inspects the files, maps out the structure, and writes a reconnaissance report to a markdown file. It doesn&#39;t make changes. It doesn&#39;t form opinions. It just documents what exists. The output is something like <code>recon-admin-layout.md</code> — a precise map of the current state.</p>
+<p><strong>Agent 2 — Plan.</strong> This agent reads the recon report and produces a plan. The plan is specific: which lines to change, what CSS to add, what HTML structure to use. It&#39;s the bridge between &quot;here&#39;s what&#39;s broken&quot; and &quot;here&#39;s how to fix it.&quot; The output is a <code>plan-*.md</code> file that Agent 3 can follow without ambiguity.</p>
+<p><strong>Agent 3 — Execute.</strong> This agent reads the plan and implements it. It makes the actual file changes, runs the build, and verifies the output. If something fails, it goes back to Plan, not back to Recon.</p>
+<p>The key insight is that no single agent has to hold the entire system in context. Agent 1 sees the whole codebase but only writes a report. Agent 2 sees the report but only writes a plan. Agent 3 sees the plan and makes the edits. Each agent&#39;s context window stays small, which means the AI doesn&#39;t hallucinate or contradict itself.</p>
+<h2>The Struggles: Vercel Caching, Broken Grids, and GitHub API 404s</h2>
+<p>The day was not smooth. Here&#39;s what actually went wrong:</p>
+<h3>Vercel Caching ate my CSS changes</h3>
+<p>I rebuilt the entire design system — new CSS variables, a dark theme, a bento grid for the hero section, a proof strip with metrics. I pushed the changes, Vercel deployed, and nothing changed. The site still showed the old light theme.</p>
+<p>The culprit was Vercel&#39;s aggressive caching of static assets. The <code>vercel.json</code> had <code>Cache-Control: public, max-age=31536000, immutable</code> set for all images, but the CSS was also being cached at the edge. I had to add specific cache headers for CSS and JS files with a shorter TTL, and force a hard refresh on the browser.</p>
+<p>The lesson: when you&#39;re iterating on CSS in a Vercel static site, you need to either bust the cache with a query parameter or deploy to a preview URL instead of production. I ended up using <code>vercel --pre</code> for most of my CSS iterations and only deploying to production once things looked right.</p>
+<h3>The CSS grid kept breaking</h3>
+<p>The bento grid on the homepage — a 2-column layout with a hero on the left and a proof strip on the right — kept collapsing on mobile. The <code>grid-template-columns: 1fr 1fr</code> was fine on desktop, but on screens narrower than 768px, the two columns were squishing the content into unreadable strips.</p>
+<p>The fix was a simple media query, but the AI agent kept missing it because the recon report didn&#39;t mention responsive behavior. I had to add a note to the plan explicitly saying &quot;add a media query for max-width: 768px that sets grid-template-columns to 1fr.&quot; The agents are only as good as the information you give them.</p>
+<h3>GitHub API 404s on the Admin Panel</h3>
+<p>The admin dashboard&#39;s delete feature kept returning 404s. The API was calling <code>GET https://api.github.com/repos/${repo}/contents/blog/posts/${slug}.md</code> but the GitHub API was returning 404 even for files that existed.</p>
+<p>The root cause was that the <code>GITHUB_REPO</code> environment variable in Vercel was set to the full <code>owner/repo</code> format, but the code was also prepending the owner. So the URL was becoming <code>https://api.github.com/repos/owner/owner/repo/contents/...</code> instead of <code>https://api.github.com/repos/owner/repo/contents/...</code>.</p>
+<p>A one-line fix, but it took two hours to find because the GitHub API error message was unhelpful.</p>
+<h3>The build script couldn&#39;t parse the API&#39;s frontmatter</h3>
+<p>The Admin API writes blog posts with <code>tags: &quot;AI, OpenCode, Workflow&quot;</code> — a comma-separated string. The build script expected <code>tags: [AI, OpenCode, Workflow]</code> — a YAML array. When the build tried to call <code>post.tags.map()</code>, it crashed because strings don&#39;t have a <code>.map()</code> method.</p>
+<p>The fix was to normalize tags in the build script: if <code>frontmatter.tags</code> is a string, split it by comma and trim each element. This is the kind of defensive coding that should have been there from the start.</p>
+<h2>What the Site Looks Like Now</h2>
+<p>The rebuilt portfolio is a fundamentally different beast from the original:</p>
+<p><strong>Design system.</strong> A single CSS file with custom properties for all colors, spacing, and typography. The dark theme (<code>#0a0a0f</code> background, <code>#111</code> cards, <code>#333</code> borders) is consistent across every page. No more scattered inline styles.</p>
+<p><strong>The hero section.</strong> A dynamic bento grid that loads metrics (projects shipped, years of experience, uptime) with a staggered fade-in animation. The proof strip below it shows key credentials without requiring the user to scroll to the &quot;About&quot; section.</p>
+<p><strong>The blog pipeline.</strong> Markdown files in <code>blog/posts/</code> are processed by a Node.js build script using <code>gray-matter</code> for frontmatter and <code>marked</code> for markdown-to-HTML conversion. The build generates per-post HTML files, a blog index page, an RSS feed, a sitemap, and a search index. The legacy HTML posts are read-only — the build extracts metadata from them but never overwrites them.</p>
+<p><strong>The admin dashboard.</strong> A two-column layout with a &quot;Create Post&quot; form on the left and a &quot;Manage Posts&quot; panel on the right. The right panel has a delete section, a post list that refreshes from GitHub, and clickable filenames that auto-fill the delete slug input. The whole thing is protected by a password that&#39;s checked against a Vercel environment variable.</p>
+<p><strong>The GitHub integration.</strong> The admin API uses the GitHub REST API to create and delete <code>.md</code> files in the <code>blog/posts/</code> directory. When a file is created or deleted, Vercel&#39;s build pipeline picks up the change on the next deployment. This means the entire publishing workflow is: write in the browser → push to GitHub → Vercel rebuilds → live site updates. No git client required.</p>
+<h2>The Lessons That Stuck</h2>
+<p><strong>The recon step is non-negotiable.</strong> Every time I skipped the recon agent and went straight to &quot;fix the CSS,&quot; I made changes that were based on assumptions rather than facts. The recon report — even if it&#39;s just &quot;here&#39;s the current CSS for <code>.hero-grid</code> and here&#39;s the current HTML structure&quot; — saves hours of guessing.</p>
+<p><strong>Keep the context small.</strong> The three-agent pattern works because each agent&#39;s job is narrow. If I had asked a single agent to &quot;rebuild the entire portfolio,&quot; it would have produced a mess. The specificity of each agent&#39;s task is what keeps the output coherent.</p>
+<p><strong>Test the build pipeline before the UI.</strong> I spent too long iterating on the admin dashboard&#39;s look and feel before I verified that the GitHub API calls actually worked. The dashboard looked great but was completely non-functional until I fixed the <code>GITHUB_REPO</code> env var. Test the data flow first, then the presentation.</p>
+<p><strong>The portfolio is a product, not a showcase.</strong> The old site was a static display of &quot;here are my projects.&quot; The new site is a working system with a content pipeline, a search index, an RSS feed, and an admin panel. It&#39;s a small product that I maintain, which means I&#39;m constantly touching it, which means it gets better over time.</p>
+<h2>What&#39;s Next</h2>
+<p>The immediate next steps are:</p>
+<ol>
+<li><strong>Set up the Giscus comment section</strong> — the placeholders in <code>template.js</code> still have <code>YOUR_REPO_ID</code> and <code>YOUR_CATEGORY_ID</code> that need to be filled in with actual GitHub IDs.</li>
+<li><strong>Add a dark mode toggle</strong> — the site is currently dark-only. A light/dark toggle would round out the design system.</li>
+<li><strong>Automate the Vercel build</strong> — right now, publishing a post requires a manual <code>vercel --prod</code> or waiting for the Git integration to trigger. I want to wire up a webhook so the GitHub API call triggers an immediate Vercel deploy.</li>
+<li><strong>Add analytics</strong> — Vercel Analytics is installed but not configured. I want to see which posts get read and which projects get clicked.</li>
+</ol>
+<p>The full codebase is open source. The blog build script, the admin API, and the CSS design system are all in the repo. If you&#39;re building a similar setup — a static site with a headless CMS layer on top of GitHub — the pattern is: markdown in <code>blog/posts/</code>, a Node.js build script, Vercel serverless functions for the admin API, and GitHub as the content database. It&#39;s not as clean as a real CMS, but it&#39;s fast, free, and I don&#39;t have to maintain a database.</p>
+</div>
+
+      <div class="card" style="margin: 24px 0; padding: 28px; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;">
+        <h3 style="margin-bottom: 8px;">Enjoying this?</h3>
+        <p style="margin-bottom: 16px;">Get new build logs and essays straight to your inbox. One email when I publish.</p>
+        <form action="https://buttondown.com/api/emails/embed-subscribe/agene" method="post" style="display:flex; gap:8px; flex-wrap:wrap; max-width:100%;">
+          <input type="email" name="email" placeholder="you@example.com" required style="flex:1; min-width:200px;" />
+          <input type="hidden" value="1" name="embed" />
+          <button type="submit" class="btn btn-primary" style="white-space:nowrap;">Subscribe</button>
+        </form>
+      </div>
+
+      <div class="giscus-wrapper">
+        <h3>Join the discussion</h3>
+        <p>Comments are powered by GitHub Discussions. Sign in with your GitHub account to reply.</p>
+        <script src="https://giscus.app/client.js"
+          data-repo="asobuilds/asobuilds.github.io"
+          data-repo-id="YOUR_REPO_ID"
+          data-category="Announcements"
+          data-category-id="YOUR_CATEGORY_ID"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="preferred_color_scheme"
+          data-lang="en"
+          crossorigin="anonymous"
+          async>
+        </script>
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 32px;">
+        <a href="../projects.html" class="btn btn-primary">See all projects →</a>
+        <a href="../contact.html" class="btn btn-secondary">Get in touch →</a>
+        <a href="index.html" class="btn btn-ghost">← All writing</a>
+      </div>
+    </article>
+  </main>
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

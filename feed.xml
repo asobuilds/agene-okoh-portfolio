@@ -5,9 +5,16 @@
     <link>https://agene-okoh.vercel.app/blog</link>
     <description>Notes from building real products — architecture, lessons, and research.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 29 Nov 2026 04:25:25 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 04:39:07 GMT</lastBuildDate>
     <atom:link href="https://agene-okoh.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
 
+    <item>
+      <title>Rebuilding My Portfolio with AI Agents: The Full Story</title>
+      <link>https://agene-okoh.vercel.app/blog/rebuilding-with-agents</link>
+      <guid>https://agene-okoh.vercel.app/blog/rebuilding-with-agents</guid>
+      <description></description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>The Multi-Agentic Rebuild: How I Rebuilt My Portfolio in One Day</title>
       <link>https://agene-okoh.vercel.app/blog/rebuilding-the-portfolio</link>

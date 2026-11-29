@@ -112,7 +112,14 @@ function getAllPosts() {
       
       const slug = frontmatter.slug || path.basename(file, '.md');
       const isDraft = frontmatter.draft === true;
-      
+
+      // Normalize tags: the Admin API writes tags as a comma-separated string,
+      // but the rest of the build expects an array. Handle both cases.
+      let tags = frontmatter.tags || [];
+      if (typeof tags === 'string') {
+        tags = tags.split(',').map(t => t.trim()).filter(Boolean);
+      }
+
       markdownPosts.push({
         slug,
         title: frontmatter.title,
@@ -120,7 +127,7 @@ function getAllPosts() {
         category: frontmatter.category || 'Engineering',
         description: frontmatter.description || '',
         heroImage: frontmatter.heroImage || null,
-        tags: frontmatter.tags || [],
+        tags,
         author: frontmatter.author || 'Agene S. Okoh',
         body: body,
         source: 'markdown',
