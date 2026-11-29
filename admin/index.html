@@ -1,178 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Dashboard — Agene Portfolio</title>
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <style>
-    /* Admin-specific overrides */
-    .admin-panel { max-width: 800px; margin: 40px auto; padding: 32px; }
-    .login-card { max-width: 400px; margin: 0 auto; padding: 40px 32px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-card); }
-    .login-card h2 { text-align: center; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text); }
-    .login-card p { text-align: center; color: var(--text-muted); margin-bottom: 32px; }
-    .admin-section { display: none; }
-    .admin-section.active { display: block; }
-    .form-control { width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-alt); color: var(--text); font-family: var(--font-mono); font-size: 1rem; margin-bottom: 16px; }
-    .form-control:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-    .btn-primary { width: 100%; padding: 12px 24px; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-primary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-    .post-field { min-height: 200px; margin-bottom: 16px; }
-    .tag-input { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .tag-btn { padding: 6px 12px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; font-size: 0.75rem; font-weight: 500; cursor: add; }
-    .tag-btn.remove { background: var(--bg-alt); color: var(--text); }
-    .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Agene Okoh</title>
+    <style>
+        body { background-color: #0a0a0f; color: #fff; font-family: system-ui, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background: #111; padding: 40px; border-radius: 12px; width: 100%; max-width: 500px; border: 1px solid #333; }
+        h1 { text-align: center; margin-bottom: 20px; font-size: 24px; }
+        input, textarea, select { width: 100%; padding: 12px; margin-bottom: 15px; background: #0a0a0f; border: 1px solid #333; color: #fff; border-radius: 6px; box-sizing: border-box; font-family: inherit; }
+        button { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 16px; }
+        button:hover { background: #1d4ed8; }
+        #editor { display: none; }
+        .error { color: #ef4444; text-align: center; margin-top: 10px; display: none; }
+    </style>
 </head>
 <body>
-  <div class="admin-panel">
-    <!-- Login Screen -->
-    <div class="login-card" id="loginScreen">
-      <h2>Agene Portfolio Admin</h2>
-      <p>Enter password to publish posts</p>
-      <input type="password" id="passwordInput" class="form-control" placeholder="Enter admin password" />
-      <div style="text-align: center; margin-top: 24px;">
-        <button class="btn-primary" id="loginBtn">Login</button>
-      </div>
-    </div>
-
-    <!-- Editor Screen -->
-    <div class="admin-section" id="editorScreen">
-      <h2>Publish New Post</h2>
-      <form id="postForm">
-        <div class="meta-row">
-          <div class="form-control" id="titleInput" placeholder="Title"></div>
-          <div class="form-control" id="categoryInput" placeholder="Category"></div>
+    <div class="container">
+        <!-- Login Form -->
+        <div id="login-form">
+            <h1>Agene Portfolio Admin</h1>
+            <p style="text-align: center; color: #888; margin-bottom: 20px;">Enter password to publish posts</p>
+            <input type="password" id="password" placeholder="Enter admin password">
+            <button onclick="login()">Login</button>
+            <div id="login-error" class="error">Invalid password</div>
         </div>
-        <div class="form-control" id="dateInput" type="date"></div>
-        <div class="form-control" id="tagsInput" placeholder="Tags (comma-separated)"></div>
-        <div class="post-field" id="contentEditor" contenteditable="true" placeholder="Write your blog post here... (use markdown format)"></div>
-        <div class="tag-input" id="tagButtons"></div>
-        <button type="submit" class="btn-primary" style="margin-top: 24px;">Publish Post</button>
-      </form>
-    </div>
-  </div>
 
-  <script>
-    // Localhost exception - must test on live Vercel URL
-    if (window.location.hostname === 'localhost') {
-      alert('You must test the admin panel on the live Vercel URL.');
-    }
-  
-    // Login handler - sends password to API for verification
-    const loginBtn = document.getElementById('loginBtn');
-    
-    loginBtn.addEventListener('click', async () => {
-      const password = document.getElementById('passwordInput').value;
-      
-      const response = await fetch('/api/publish', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          action: 'login',
-          password: password
-        })
-      };
-      
-      const data = await response.json();
-      
-      if (response.ok && data.success) {
-        sessionStorage.setItem('isAdmin', 'true');
-        loginScreen.classList.add('hidden');
-        editorScreen.classList.add('active');
-        // Initialize tag buttons
-        initTagButtons();
-      } else {
-        alert('Authentication failed. Please try again.');
-      }
-    });
-    
-    // Initialize tag buttons from comma-separated tags
-    function initTagButtons() {
-      const tagsInput = document.getElementById('tagsInput');
-      const tagButtons = document.getElementById('tagButtons');
-      const tags = tagsInput.value.split(',').map(t => t.trim()).filter(t => t);
-      tagButtons.innerHTML = '';
-      tags.forEach(tag => {
-        const btn = document.createElement('button');
-        btn.className = 'tag-btn';
-        btn.textContent = tag;
-        btn.onclick = () => {
-          // Remove tag
-          btn.classList.add('remove');
-          setTimeout(() => btn.remove(), 300);
-        };
-        tagButtons.appendChild(btn);
-      });
-    }
-    
-    // Handle form submission
-    document.getElementById('postForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      const isAdmin = sessionStorage.getItem('isAdmin');
-      
-      const title = document.getElementById('titleInput').value.trim();
-      const date = document.getElementById('dateInput').value;
-      const category = document.getElementById('categoryInput').value.trim();
-      const tagsInput = document.getElementById('tagsInput').value;
-      const tags = tagsInput.split(',').map(t => t.trim()).filter(t => t).join(', ');
-      const content = document.getElementById('contentEditor').innerHTML;
-      
-      if (!title || !content) {
-        alert('Please fill in title and content');
-        return;
-      }
-      
-      // Show loading state
-      const submitBtn = e.submitter;
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Publishing...';
-      
-      // Build the payload - include isAdmin flag if authenticated
-      const payload = {
-        title,
-        date,
-        category,
-        tags,
-        content
-      };
-      
-      // Include isAdmin flag if user is authenticated
-      if (isAdmin === 'true') {
-        payload.isAdmin = true;
-      }
-      
-      // Send to API
-      const apiResponse = await fetch('/api/publish', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(payload)
-      });
-      
-      const apiData = await apiResponse.json();
-      
-      // Hide loading state
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Publish Post';
-      
-      if (apiResponse.ok && apiData.success) {
-        alert('Post published successfully! Vercel will rebuild automatically.');
-        document.getElementById('postForm').reset();
-        // Optionally reset isAdmin or keep it
-      } else {
-        const errorMsg = apiData.error || 'Failed to publish post';
-        alert('Error: ' + errorMsg);
-      }
-    });
-    
-    // Initialize on load
-    document.addEventListener('DOMContentLoaded', initTagButtons);
-  </script>
+        <!-- Editor Form -->
+        <div id="editor">
+            <h1>Write a Post</h1>
+            <input type="text" id="title" placeholder="Post Title">
+            <input type="date" id="date">
+            <select id="category">
+                <option value="Engineering">Engineering</option>
+                <option value="Essay">Essay</option>
+                <option value="Build Log">Build Log</option>
+                <option value="AI">AI</option>
+            </select>
+            <input type="text" id="tags" placeholder="Tags (comma separated)">
+            <textarea id="content" rows="10" placeholder="Write your markdown content here..."></textarea>
+            <button onclick="publish()">Publish Post</button>
+            <div id="publish-status" style="text-align: center; margin-top: 15px; font-weight: bold;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Set today's date by default
+        document.getElementById('date').valueAsDate = new Date();
+
+        async function login() {
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('login-error');
+            
+            // Hide previous errors
+            errorDiv.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/publish', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'login', password: password })
+                });
+
+                if (response.ok) {
+                    document.getElementById('login-form').style.display = 'none';
+                    document.getElementById('editor').style.display = 'block';
+                } else {
+                    errorDiv.style.display = 'block';
+                }
+            } catch (err) {
+                alert("Error connecting to server. Are you on the live Vercel URL?");
+            }
+        }
+
+        async function publish() {
+            const statusDiv = document.getElementById('publish-status');
+            statusDiv.textContent = "Publishing...";
+            statusDiv.style.color = "#fff";
+
+            const data = {
+                action: 'publish',
+                password: document.getElementById('password').value,
+                title: document.getElementById('title').value,
+                date: document.getElementById('date').value,
+                category: document.getElementById('category').value,
+                tags: document.getElementById('tags').value,
+                content: document.getElementById('content').value
+            };
+
+            try {
+                const response = await fetch('/api/publish', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    statusDiv.textContent = "Published successfully! Vercel is rebuilding your site.";
+                    statusDiv.style.color = "#22c55e";
+                } else {
+                    statusDiv.textContent = "Failed to publish. Check your password or GitHub token.";
+                    statusDiv.style.color = "#ef4444";
+                }
+            } catch (err) {
+                statusDiv.textContent = "Error connecting to server.";
+                statusDiv.style.color = "#ef4444";
+            }
+        }
+    </script>
 </body>
 </html>
