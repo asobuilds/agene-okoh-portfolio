@@ -42,8 +42,8 @@
       <nav class="nav-links" id="nav-links">${navHTML}</nav>
       <div class="header-actions">
         <div class="nav-icons" style="display: flex; align-items: center; gap: 12px;">
-          <a href="https://github.com/asobuilds" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" style="color: var(--text-muted); font-size: 1.1rem; text-decoration: none;">🐙</a>
-          <a href="https://www.linkedin.com/in/agene-sunday-4b35702aa" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" style="color: var(--text-muted); font-size: 1.1rem; text-decoration: none;">💼</a>
+          <a href="https://github.com/asobuilds" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" style="color: var(--text-muted); font-size: 1.1rem; text-decoration: none;">🐙</a>
+          <a href="https://www.linkedin.com/in/agene-sunday-4b35702aa/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" style="color: var(--text-muted); font-size: 1.1rem; text-decoration: none;">💼</a>
           <a href="mailto:agenesunday143@gmail.com" aria-label="Email" title="Email" style="color: var(--text-muted); font-size: 1.1rem; text-decoration: none;">✉️</a>
         </div>
         <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
@@ -62,8 +62,8 @@
         <a href="${root}projects.html">Projects</a>
         <a href="${root}services.html">Services</a><a href="${root}blog/index.html">Writing</a>
         <a href="${root}contact.html">Contact</a>
-        <a href="https://github.com/asobuilds" target="_blank" rel="noopener">🐙 GitHub</a>
-        <a href="https://www.linkedin.com/in/agene-sunday-4b35702aa" target="_blank" rel="noopener">💼 LinkedIn</a>
+        <a href="https://github.com/asobuilds" target="_blank" rel="noopener noreferrer">🐙 GitHub</a>
+        <a href="https://www.linkedin.com/in/agene-sunday-4b35702aa/" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
         <a href="mailto:agenesunday143@gmail.com">✉️ Email</a>
       </div>
     </div></footer>`;
