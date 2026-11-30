@@ -16,9 +16,10 @@
     { id: 'playground', label: 'Playground', href: root + 'playground.html' },
     { id: 'process',    label: 'Process',    href: root + 'process.html' },
     { id: 'blog',       label: 'Writing',    href: root + 'blog/index.html' },
-    { id: 'contact',    label: 'Contact',    href: root + 'contact.html' }
+    { id: 'contact',    label: 'Contact',    href: root + 'contact.html' },
+    { id: 'resume',     label: 'Resume (PDF)', href: root + 'assets/Agene_Okoh_Resume.pdf', target: '_blank', download: true }
   ];
-  const navHTML = NAV.map(l => `<a href="${l.href}" class="${activePage === l.id ? 'active' : ''}">${l.label}</a>`).join('');
+  const navHTML = NAV.map(l => `<a href="${l.href}" ${l.target ? `target="${l.target}"` : ''} ${l.download ? 'download' : ''} class="${activePage === l.id ? 'active' : ''}">${l.label}</a>`).join('');
 
   const chromeTop = `
     <div id="loader" role="status" aria-live="polite">
@@ -40,6 +41,9 @@
       <a href="${HOME}" class="logo"><span class="logo-dot"></span>agene@asobuilds.dev</a>
       <nav class="nav-links" id="nav-links">${navHTML}</nav>
       <div class="header-actions">
+        <a href="https://github.com/asobuilds" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" style="color: var(--text-muted); font-size: 1.1rem; text-decoration: none; padding: 4px;">🐙</a>
+        <a href="https://www.linkedin.com/in/agene-sunday-4b35702aa" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" style="color: var(--text-muted); font-size: 1.1rem; text-decoration: none; padding: 4px;">💼</a>
+        <a href="mailto:agenesunday143@gmail.com" aria-label="Email" title="Email" style="color: var(--text-muted); font-size: 1.1rem; text-decoration: none; padding: 4px;">✉️</a>
         <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -56,8 +60,9 @@
         <a href="${root}projects.html">Projects</a>
         <a href="${root}services.html">Services</a><a href="${root}blog/index.html">Writing</a>
         <a href="${root}contact.html">Contact</a>
-        <a href="https://www.linkedin.com/in/agene-sunday-4b35702aa" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://wa.me/2348167135998" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://github.com/asobuilds" target="_blank" rel="noopener">🐙 GitHub</a>
+        <a href="https://www.linkedin.com/in/agene-sunday-4b35702aa" target="_blank" rel="noopener">💼 LinkedIn</a>
+        <a href="mailto:agenesunday143@gmail.com">✉️ Email</a>
       </div>
     </div></footer>`;
 
@@ -257,6 +262,33 @@
     })();
   } else if (typingEl) {
     typingEl.textContent = "Full-stack Python, Go, and React engineering built for high-velocity teams and zero technical debt.";
+  }
+
+  /* ============ METRICS COUNTER ANIMATION ============ */
+  const metricValues = document.querySelectorAll('.metric-value');
+  if (metricValues.length > 0 && 'IntersectionObserver' in window) {
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.getAttribute('data-target') || '0', 10);
+          const suffix = el.getAttribute('data-suffix') || '';
+          let current = 0;
+          const duration = 1500;
+          const stepTime = Math.abs(Math.floor(duration / target)) || 20;
+          const timer = setInterval(() => {
+            current += Math.ceil(target / (duration / stepTime));
+            if (current >= target) {
+              current = target;
+              clearInterval(timer);
+            }
+            el.textContent = current + suffix;
+          }, stepTime);
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    metricValues.forEach(el => counterObserver.observe(el));
   }
 
 })();
