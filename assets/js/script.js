@@ -92,22 +92,55 @@
   const navLinks = document.getElementById('nav-links');
   const menuToggle = document.getElementById('menu-toggle');
   if (menuToggle && navLinks) {
-    menuToggle.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      navLinks.classList.toggle('open');
-      navLinks.classList.toggle('active');
-    });
+    const closeMenu = () => {
+      navLinks.classList.remove('open', 'active');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+    };
+
+    const toggleMenu = (e) => {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const willOpen = !navLinks.classList.contains('open') && !navLinks.classList.contains('active');
+      if (willOpen) {
+        navLinks.classList.add('open', 'active');
+        menuToggle.setAttribute('aria-expanded', 'true');
+      } else {
+        closeMenu();
+      }
+    };
+
+    menuToggle.addEventListener('click', toggleMenu);
+
     document.addEventListener('click', (e) => {
       if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
-        navLinks.classList.remove('open');
-        navLinks.classList.remove('active');
+        closeMenu();
       }
     });
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      navLinks.classList.remove('active');
-    }));
+
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        closeMenu();
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (navLinks.classList.contains('open') || navLinks.classList.contains('active')) {
+          closeMenu();
+          menuToggle.focus();
+        }
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) {
+        closeMenu();
+      }
+    });
   }
 
   /* ============ LOADER ============ */
