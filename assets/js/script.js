@@ -78,7 +78,7 @@
   body.insertAdjacentHTML('afterbegin', chromeTop);
   const mainEl = body.querySelector('main.page') || body.querySelector('main');
   if (mainEl) mainEl.insertAdjacentHTML('beforebegin', headerHTML); else body.insertAdjacentHTML('beforeend', headerHTML);
-  body.insertAdjacentHTML('beforeend', footerHTML + terminalHTML);
+  body.insertAdjacentHTML('beforeend', footerHTML + terminalHTML + '<div class="nav-backdrop" id="nav-backdrop"></div>');
 
   const storedTheme = localStorage.getItem('theme') || 'light';
   document.documentElement.setAttribute('data-theme', storedTheme);
@@ -91,9 +91,11 @@
 
   const navLinks = document.getElementById('nav-links');
   const menuToggle = document.getElementById('menu-toggle');
+  const navBackdrop = document.getElementById('nav-backdrop');
   if (menuToggle && navLinks) {
     const closeMenu = () => {
       navLinks.classList.remove('open', 'active');
+      if (navBackdrop) navBackdrop.classList.remove('open', 'active');
       menuToggle.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
@@ -107,19 +109,18 @@
       const willOpen = !navLinks.classList.contains('open') && !navLinks.classList.contains('active');
       if (willOpen) {
         navLinks.classList.add('open', 'active');
+        if (navBackdrop) navBackdrop.classList.add('open', 'active');
         menuToggle.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
       } else {
         closeMenu();
       }
     };
 
     menuToggle.addEventListener('click', toggleMenu);
-
-    document.addEventListener('click', (e) => {
-      if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
-        closeMenu();
-      }
-    });
+    if (navBackdrop) {
+      navBackdrop.addEventListener('click', closeMenu);
+    }
 
     navLinks.querySelectorAll('a').forEach(a => {
       a.addEventListener('click', () => {
