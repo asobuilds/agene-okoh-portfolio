@@ -93,15 +93,21 @@
   const menuToggle = document.getElementById('menu-toggle');
   if (menuToggle && navLinks) {
     menuToggle.addEventListener('click', (e) => {
+      e.preventDefault();
       e.stopPropagation();
       navLinks.classList.toggle('open');
+      navLinks.classList.toggle('active');
     });
     document.addEventListener('click', (e) => {
       if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
         navLinks.classList.remove('open');
+        navLinks.classList.remove('active');
       }
     });
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navLinks.classList.remove('active');
+    }));
   }
 
   /* ============ LOADER ============ */
