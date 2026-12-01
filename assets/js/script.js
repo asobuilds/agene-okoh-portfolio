@@ -97,6 +97,8 @@
       navLinks.classList.remove('open', 'active');
       if (navBackdrop) navBackdrop.classList.remove('open', 'active');
       menuToggle.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('menu-open');
+      document.getElementById('site-header')?.classList.remove('menu-open');
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
     };
@@ -111,6 +113,8 @@
         navLinks.classList.add('open', 'active');
         if (navBackdrop) navBackdrop.classList.add('open', 'active');
         menuToggle.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('menu-open');
+        document.getElementById('site-header')?.classList.add('menu-open');
         document.body.style.overflow = 'hidden';
       } else {
         closeMenu();
@@ -131,8 +135,8 @@
     }
 
     navLinks.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        closeMenu();
+      a.addEventListener('click', (e) => {
+        setTimeout(closeMenu, 150);
       });
     });
 
