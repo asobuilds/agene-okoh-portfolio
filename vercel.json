@@ -36,7 +36,9 @@
     { "source": "/resume", "destination": "/assets/documents/resume.pdf", "permanent": false },
     { "source": "/cv", "destination": "/assets/documents/resume.pdf", "permanent": false },
     { "source": "/projects/communityshield", "destination": "/projects/nativityguard", "permanent": true },
-    { "source": "/blog/building-communityshield", "destination": "/blog/building-nativityguard", "permanent": true }
+    { "source": "/blog/building-communityshield", "destination": "/blog/building-nativityguard", "permanent": true },
+    { "source": "/projects/plant-assistant", "destination": "/projects/agroshield", "permanent": true },
+    { "source": "/projects/plantassistant", "destination": "/projects/agroshield", "permanent": true }
   ],
   "rewrites": [
     { "source": "/rebuilding-with-agents", "destination": "/blog/rebuilding-with-agents" },

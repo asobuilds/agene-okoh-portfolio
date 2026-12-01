@@ -5,7 +5,7 @@
     <link>https://agene-okoh.vercel.app/blog</link>
     <description>Notes from building real products — architecture, lessons, and research.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 14:48:55 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 15:22:55 GMT</lastBuildDate>
     <atom:link href="https://agene-okoh.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
@@ -75,7 +75,7 @@
       <title>AI for Agriculture</title>
       <link>https://agene-okoh.vercel.app/blog/ai-for-agriculture</link>
       <guid>https://agene-okoh.vercel.app/blog/ai-for-agriculture</guid>
-      <description>Lessons from building Plant Assistant — AI for small-scale farmers, and why the ML model is the easy part.</description>
+      <description>Lessons from building Agro-Shield — AI for small-scale farmers, and why the ML model is the easy part.</description>
       <pubDate>Wed, 01 Jan 2025 00:00:00 GMT</pubDate>
     </item>
   </channel>

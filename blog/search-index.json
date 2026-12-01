@@ -67,7 +67,7 @@
     "url": "/blog/ai-for-agriculture",
     "date": "Jan 1, 2025",
     "tags": "AI/ML PWA Agriculture",
-    "desc": "Lessons from building Plant Assistant — AI for small-scale farmers, and why the ML model is the easy part."
+    "desc": "Lessons from building Agro-Shield — AI for small-scale farmers, and why the ML model is the easy part."
   },
   {
     "title": "DevCraft Career",
@@ -84,11 +84,11 @@
     "desc": "Digital public-safety platform for rural Nigerian communities."
   },
   {
-    "title": "Plant Assistant",
-    "url": "/projects/plant-assistant",
+    "title": "Agro-Shield",
+    "url": "/projects/agroshield",
     "date": "Project",
-    "tags": "python AI ML agriculture",
-    "desc": "AI plant identification for small-scale farmers."
+    "tags": "Go PostgreSQL Flutterwave AI/ML USSD",
+    "desc": "Digital agriculture platform connecting farmers to buyers, AI crop diagnosis, marketplace, payments, and USSD access."
   },
   {
     "title": "LeadClear Journal",

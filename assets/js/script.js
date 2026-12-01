@@ -273,7 +273,7 @@
     help: () => ['Available commands:','  help      - Show this help message','  about     - About Agene S. Okoh','  skills    - List technical skills','  projects  - Show current projects','  services  - Show available services','  contact   - Contact information','  whoami    - Display current user','  date      - Show current date and time','  echo      - Repeat what you type','  clear     - Clear the terminal'].join('\n'),
     about: () => 'Agene S. Okoh — AI Native | Full Stack Developer | Software Engineer\nBuilding digital solutions with Python, Go, and React.',
     skills: () => 'Python • Go • JavaScript • React • CSS • Git • Docker • PostgreSQL',
-    projects: () => '🌱 Plant Assistant · 💼 DevCraft Career · 🛡️ NativityGuard\n🎨 My Creative Partner · 📘 LeadClear Journal\n🔗 Visit /projects.html for case studies.',
+    projects: () => '🌾 Agro-Shield · 💼 DevCraft Career · 🛡️ NativityGuard\n🎨 My Creative Partner · 📘 LeadClear Journal\n🔗 Visit /projects.html for case studies.',
     services: () => '• AI-Powered Web Apps\n• Full-Stack Development\n• API Design & Integration\n• Landing Pages & Funnels\n• Technical Consulting\n🔗 Visit /services.html for details.',
     contact: () => 'Email: agenesunday143@gmail.com\nWhatsApp: +234 816 713 5998\nLinkedIn: linkedin.com/in/agene-sunday-4b35702aa\nGitHub: github.com/asobuilds\nX: x.com/Asobuilds',
     whoami: () => 'agene@asobuilds.dev',

@@ -22,7 +22,7 @@ const LEGACY_POST_FILES = [
 const PROJECTS = [
   { title: 'DevCraft Career', url: '/projects/devcraft-career', date: 'Project', tags: 'react python jobs', desc: 'CV builder + AI job matcher — deployed and in use.' },
   { title: 'NativityGuard', url: '/projects/nativityguard', date: 'Project', tags: 'go react postgresql GIS civic tech', desc: 'Digital public-safety platform for rural Nigerian communities.' },
-  { title: 'Plant Assistant', url: '/projects/plant-assistant', date: 'Project', tags: 'python AI ML agriculture', desc: 'AI plant identification for small-scale farmers.' },
+  { title: 'Agro-Shield', url: '/projects/agroshield', date: 'Project', tags: 'Go PostgreSQL Flutterwave AI/ML USSD', desc: 'Digital agriculture platform connecting farmers to buyers, AI crop diagnosis, marketplace, payments, and USSD access.' },
   { title: 'LeadClear Journal', url: '/projects/leadclear-journal', date: 'Project', tags: 'landing page client selar', desc: 'Client landing page with payment + funnel integration.' },
   { title: 'My Creative Partner', url: '/projects/my-creative-partner', date: 'Project', tags: '3D AI voice collaborative', desc: '3D philosophical game with text/voice prompting.' },
   { title: 'Portfolio Ecosystem', url: '/projects/portfolio-ecosystem', date: 'Project', tags: 'HTML CSS SEO design system', desc: 'This site — multi-page ecosystem with blog, SEO, and analytics.' },
@@ -337,7 +337,7 @@ function buildSitemapXml(posts) {
     { url: 'https://agene-okoh.vercel.app/projects/devcraft-career', priority: '0.8' },
     { url: 'https://agene-okoh.vercel.app/projects/portfolio-ecosystem', priority: '0.9' },
     { url: 'https://agene-okoh.vercel.app/projects/nativityguard', priority: '0.8' },
-    { url: 'https://agene-okoh.vercel.app/projects/plant-assistant', priority: '0.7' },
+    { url: 'https://agene-okoh.vercel.app/projects/agroshield', priority: '0.7' },
     { url: 'https://agene-okoh.vercel.app/projects/leadclear-journal', priority: '0.7' },
     { url: 'https://agene-okoh.vercel.app/projects/my-creative-partner', priority: '0.7' },
     { url: 'https://agene-okoh.vercel.app/services', priority: '0.9' },
