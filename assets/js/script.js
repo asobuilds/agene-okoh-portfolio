@@ -19,7 +19,7 @@
     { id: 'contact',    label: 'Contact',    href: root + 'contact.html' },
     { id: 'resume',     label: 'Resume (PDF)', href: root + 'assets/Agene_Okoh_Resume.pdf', target: '_blank', download: true }
   ];
-  const navHTML = NAV.map(l => `<a href="${l.href}" ${l.target ? `target="${l.target}"` : ''} ${l.download ? 'download' : ''} class="${activePage === l.id ? 'active' : ''}">${l.label}</a>`).join('');
+  const navHTML = `<button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">✕</button>` + NAV.map(l => `<a href="${l.href}" ${l.target ? `target="${l.target}"` : ''} ${l.download ? 'download' : ''} class="${activePage === l.id ? 'active' : ''}">${l.label}</a>`).join('');
 
   const chromeTop = `
     <div id="loader" role="status" aria-live="polite">
@@ -120,6 +120,14 @@
     menuToggle.addEventListener('click', toggleMenu);
     if (navBackdrop) {
       navBackdrop.addEventListener('click', closeMenu);
+    }
+    const mobileCloseBtn = document.getElementById('mobile-menu-close');
+    if (mobileCloseBtn) {
+      mobileCloseBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        closeMenu();
+      });
     }
 
     navLinks.querySelectorAll('a').forEach(a => {
