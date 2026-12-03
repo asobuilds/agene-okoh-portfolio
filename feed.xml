@@ -2,79 +2,79 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Agene S. Okoh — Build Log</title>
-    <link>https://agene-okoh.vercel.app/blog</link>
+    <link>https://agene-okoh-portfolio.vercel.app/blog</link>
     <description>Notes from building real products — architecture, lessons, and research.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 20:01:19 GMT</lastBuildDate>
-    <atom:link href="https://agene-okoh.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 03 Dec 2026 10:08:58 GMT</lastBuildDate>
+    <atom:link href="https://agene-okoh-portfolio.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
       <title>Rebuilding My Portfolio with AI Agents: The Full Story</title>
-      <link>https://agene-okoh.vercel.app/blog/rebuilding-with-agents</link>
-      <guid>https://agene-okoh.vercel.app/blog/rebuilding-with-agents</guid>
+      <link>https://agene-okoh-portfolio.vercel.app/blog/rebuilding-with-agents</link>
+      <guid>https://agene-okoh-portfolio.vercel.app/blog/rebuilding-with-agents</guid>
       <description></description>
       <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>The Multi-Agentic Rebuild: How I Rebuilt My Portfolio in One Day</title>
-      <link>https://agene-okoh.vercel.app/blog/rebuilding-the-portfolio</link>
-      <guid>https://agene-okoh.vercel.app/blog/rebuilding-the-portfolio</guid>
+      <link>https://agene-okoh-portfolio.vercel.app/blog/rebuilding-the-portfolio</link>
+      <guid>https://agene-okoh-portfolio.vercel.app/blog/rebuilding-the-portfolio</guid>
       <description></description>
       <pubDate>Thu, 29 Jan 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>The Map and the Territory — Two Kinds of Engineering Knowledge</title>
-      <link>https://agene-okoh.vercel.app/blog/map-and-territory</link>
-      <guid>https://agene-okoh.vercel.app/blog/map-and-territory</guid>
+      <link>https://agene-okoh-portfolio.vercel.app/blog/map-and-territory</link>
+      <guid>https://agene-okoh-portfolio.vercel.app/blog/map-and-territory</guid>
       <description>A philosophical comparison of software engineering skills and infrastructure knowledge — where value sits in the AI era, and why the choice isn&apos;t binary.</description>
       <pubDate>Thu, 01 Jan 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>How I Built DevCraft Career</title>
-      <link>https://agene-okoh.vercel.app/blog/building-devcraft-career</link>
-      <guid>https://agene-okoh.vercel.app/blog/building-devcraft-career</guid>
+      <link>https://agene-okoh-portfolio.vercel.app/blog/building-devcraft-career</link>
+      <guid>https://agene-okoh-portfolio.vercel.app/blog/building-devcraft-career</guid>
       <description>How I built DevCraft Career — a CV builder that scans the internet for matching jobs and sends users the apply link.</description>
       <pubDate>Thu, 01 Jan 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>The Honest State of My Work</title>
-      <link>https://agene-okoh.vercel.app/blog/honest-state-of-my-work</link>
-      <guid>https://agene-okoh.vercel.app/blog/honest-state-of-my-work</guid>
+      <link>https://agene-okoh-portfolio.vercel.app/blog/honest-state-of-my-work</link>
+      <guid>https://agene-okoh-portfolio.vercel.app/blog/honest-state-of-my-work</guid>
       <description>An honest look at what&apos;s shipped, what&apos;s in progress, and why I&apos;d rather show real progress than polished fiction.</description>
       <pubDate>Thu, 01 Jan 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>I Rebuilt My Portfolio From Scratch</title>
-      <link>https://agene-okoh.vercel.app/blog/building-my-portfolio</link>
-      <guid>https://agene-okoh.vercel.app/blog/building-my-portfolio</guid>
+      <link>https://agene-okoh-portfolio.vercel.app/blog/building-my-portfolio</link>
+      <guid>https://agene-okoh-portfolio.vercel.app/blog/building-my-portfolio</guid>
       <description>How I rebuilt my portfolio from a single page into a multi-page ecosystem — every step, every mistake, every fix.</description>
       <pubDate>Thu, 01 Jan 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>My First Paying Client — Building LeadClear Journal&apos;s Landing Page</title>
-      <link>https://agene-okoh.vercel.app/blog/leadclear-client-story</link>
-      <guid>https://agene-okoh.vercel.app/blog/leadclear-client-story</guid>
+      <link>https://agene-okoh-portfolio.vercel.app/blog/leadclear-client-story</link>
+      <guid>https://agene-okoh-portfolio.vercel.app/blog/leadclear-client-story</guid>
       <description>How I built LeadClear Journal&apos;s landing page for a paying client — the brief, the build, and the business outcome.</description>
       <pubDate>Thu, 01 Jan 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Building NativityGuard</title>
-      <link>https://agene-okoh.vercel.app/blog/building-nativityguard</link>
-      <guid>https://agene-okoh.vercel.app/blog/building-nativityguard</guid>
+      <link>https://agene-okoh-portfolio.vercel.app/blog/building-nativityguard</link>
+      <guid>https://agene-okoh-portfolio.vercel.app/blog/building-nativityguard</guid>
       <description>How I designed the architecture of NativityGuard — a Go + React civic-tech platform for rural Nigerian security workflows.</description>
       <pubDate>Wed, 01 Jan 2025 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Why I Reach for Go for Real Backends</title>
-      <link>https://agene-okoh.vercel.app/blog/why-go-for-backends</link>
-      <guid>https://agene-okoh.vercel.app/blog/why-go-for-backends</guid>
+      <link>https://agene-okoh-portfolio.vercel.app/blog/why-go-for-backends</link>
+      <guid>https://agene-okoh-portfolio.vercel.app/blog/why-go-for-backends</guid>
       <description>Why I reach for Go for real backends — a practical decision framework between Go and Python.</description>
       <pubDate>Wed, 01 Jan 2025 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>AI for Agriculture</title>
-      <link>https://agene-okoh.vercel.app/blog/ai-for-agriculture</link>
-      <guid>https://agene-okoh.vercel.app/blog/ai-for-agriculture</guid>
+      <link>https://agene-okoh-portfolio.vercel.app/blog/ai-for-agriculture</link>
+      <guid>https://agene-okoh-portfolio.vercel.app/blog/ai-for-agriculture</guid>
       <description>Lessons from building Agro-Shield — AI for small-scale farmers, and why the ML model is the easy part.</description>
       <pubDate>Wed, 01 Jan 2025 00:00:00 GMT</pubDate>
     </item>

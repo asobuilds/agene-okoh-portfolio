@@ -288,7 +288,7 @@ function buildSearchIndex(posts) {
 function buildFeedXml(posts) {
   const items = posts.map(post => {
     const pubDate = new Date(post.date).toUTCString();
-    const link = `https://agene-okoh.vercel.app/blog/${post.slug}`;
+    const link = `https://agene-okoh-portfolio.vercel.app/blog/${post.slug}`;
     return `    <item>
       <title>${escapeXml(post.title)}</title>
       <link>${link}</link>
@@ -304,11 +304,11 @@ function buildFeedXml(posts) {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Agene S. Okoh — Build Log</title>
-    <link>https://agene-okoh.vercel.app/blog</link>
+    <link>https://agene-okoh-portfolio.vercel.app/blog</link>
     <description>Notes from building real products — architecture, lessons, and research.</description>
     <language>en-us</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
-    <atom:link href="https://agene-okoh.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://agene-okoh-portfolio.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
 
 ${items}
   </channel>
@@ -330,24 +330,24 @@ function escapeXml(str) {
 
 function buildSitemapXml(posts) {
   const staticUrls = [
-    { url: 'https://agene-okoh.vercel.app/', priority: '1.0' },
-    { url: 'https://agene-okoh.vercel.app/about', priority: '0.9' },
-    { url: 'https://agene-okoh.vercel.app/experience', priority: '0.8' },
-    { url: 'https://agene-okoh.vercel.app/projects', priority: '0.9' },
-    { url: 'https://agene-okoh.vercel.app/projects/devcraft-career', priority: '0.8' },
-    { url: 'https://agene-okoh.vercel.app/projects/portfolio-ecosystem', priority: '0.9' },
-    { url: 'https://agene-okoh.vercel.app/projects/nativityguard', priority: '0.8' },
-    { url: 'https://agene-okoh.vercel.app/projects/agroshield', priority: '0.7' },
-    { url: 'https://agene-okoh.vercel.app/projects/leadclear-journal', priority: '0.7' },
-    { url: 'https://agene-okoh.vercel.app/projects/my-creative-partner', priority: '0.7' },
-    { url: 'https://agene-okoh.vercel.app/services', priority: '0.9' },
-    { url: 'https://agene-okoh.vercel.app/process', priority: '0.7' },
-    { url: 'https://agene-okoh.vercel.app/blog', priority: '0.9' },
-    { url: 'https://agene-okoh.vercel.app/contact', priority: '0.9' },
+    { url: 'https://agene-okoh-portfolio.vercel.app/', priority: '1.0' },
+    { url: 'https://agene-okoh-portfolio.vercel.app/about', priority: '0.9' },
+    { url: 'https://agene-okoh-portfolio.vercel.app/experience', priority: '0.8' },
+    { url: 'https://agene-okoh-portfolio.vercel.app/projects', priority: '0.9' },
+    { url: 'https://agene-okoh-portfolio.vercel.app/projects/devcraft-career', priority: '0.8' },
+    { url: 'https://agene-okoh-portfolio.vercel.app/projects/portfolio-ecosystem', priority: '0.9' },
+    { url: 'https://agene-okoh-portfolio.vercel.app/projects/nativityguard', priority: '0.8' },
+    { url: 'https://agene-okoh-portfolio.vercel.app/projects/agroshield', priority: '0.7' },
+    { url: 'https://agene-okoh-portfolio.vercel.app/projects/leadclear-journal', priority: '0.7' },
+    { url: 'https://agene-okoh-portfolio.vercel.app/projects/my-creative-partner', priority: '0.7' },
+    { url: 'https://agene-okoh-portfolio.vercel.app/services', priority: '0.9' },
+    { url: 'https://agene-okoh-portfolio.vercel.app/process', priority: '0.7' },
+    { url: 'https://agene-okoh-portfolio.vercel.app/blog', priority: '0.9' },
+    { url: 'https://agene-okoh-portfolio.vercel.app/contact', priority: '0.9' },
   ];
 
   const blogUrls = posts.map(post => ({
-    url: `https://agene-okoh.vercel.app/blog/${post.slug}`,
+    url: `https://agene-okoh-portfolio.vercel.app/blog/${post.slug}`,
     priority: '0.9',
   }));
 

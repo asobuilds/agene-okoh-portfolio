@@ -2,7 +2,7 @@ backend:
   name: github
   repo: asobuilds/agene-okoh-portfolio
   branch: main
-  base_url: https://agene-okoh.vercel.app
+  base_url: https://agene-okoh-portfolio.vercel.app
   auth_endpoint: api/auth
 
 media_folder: "assets/images/uploads"

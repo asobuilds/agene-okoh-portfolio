@@ -20,12 +20,12 @@ url: `/blog/${post.slug}`  ✅ CORRECT (absolute path with /blog/ prefix)
 
 ## Sitemap (line 350)
 ```js
-url: `https://agene-okoh.vercel.app/blog/${post.slug}`  ✅ CORRECT
+url: `https://agene-okoh-portfolio.vercel.app/blog/${post.slug}`  ✅ CORRECT
 ```
 
 ## Feed (line 291)
 ```js
-link = `https://agene-okoh.vercel.app/blog/${post.slug}`  ✅ CORRECT
+link = `https://agene-okoh-portfolio.vercel.app/blog/${post.slug}`  ✅ CORRECT
 ```
 
 ## Template (scripts/template.js line 45, 93-96)

@@ -2,214 +2,199 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Agene Sunday Okoh — Résumé</title>
+<link rel="alternate" type="application/rss+xml" title="Agene S. Okoh — Build Log" href="/feed.xml" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 11pt;
-    line-height: 1.5;
+    font-size: 8.4pt;
+    line-height: 1.26;
     color: #1a1a1a;
     background: #f5f5f5;
-    padding: 20px;
+    padding: 20px 16px 40px;
   }
+
+  .toolbar {
+    max-width: 816px;
+    margin: 0 auto 14px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .toolbar button {
+    font: inherit;
+    font-size: 10pt;
+    padding: 7px 14px;
+    border: 1px solid #c9c9c9;
+    border-radius: 4px;
+    background: #fff;
+    color: #1a1a1a;
+    cursor: pointer;
+  }
+  .toolbar button:hover { background: #ededed; }
+
   .page {
-    max-width: 800px;
+    max-width: 816px;
     margin: 0 auto;
     background: #fff;
-    padding: 40px 50px;
+    padding: 30px 38px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   }
-  header { text-align: center; padding-bottom: 16px; border-bottom: 2px solid #1a1a1a; margin-bottom: 20px; }
-  h1 { font-size: 22pt; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 4px; }
-  .subtitle { font-size: 11pt; color: #555; margin-bottom: 10px; }
-  .contact { font-size: 9.5pt; color: #333; line-height: 1.6; }
+
+  header { text-align: center; padding-bottom: 7px; border-bottom: 2px solid #1a1a1a; margin-bottom: 7px; }
+  h1 { font-size: 17pt; font-weight: 700; letter-spacing: -0.4px; line-height: 1.15; }
+  .subtitle { font-size: 9.5pt; color: #444; margin-top: 1px; }
+  .contact { font-size: 8.7pt; color: #333; line-height: 1.45; margin-top: 4px; }
   .contact a { color: #1a1a1a; text-decoration: none; }
-  .contact span { margin: 0 6px; }
 
   h2 {
-    font-size: 11pt;
+    font-size: 9pt;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.1px;
     color: #0a4d8c;
     border-bottom: 1px solid #d0d0d0;
-    padding-bottom: 4px;
-    margin-top: 20px;
-    margin-bottom: 10px;
+    padding-bottom: 2px;
+    margin: 8px 0 4px;
   }
 
-  .summary { font-size: 10.5pt; color: #333; }
+  .summary { font-size: 8.4pt; color: #333; text-align: justify; }
 
-  .job { margin-bottom: 14px; }
-  .job-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
-  .job-title { font-weight: 700; font-size: 11pt; }
-  .job-date { font-size: 9.5pt; color: #666; font-style: italic; }
-  .job-company { font-size: 10pt; color: #0a4d8c; margin-bottom: 4px; }
-  ul { padding-left: 18px; margin-top: 4px; }
-  ul li { font-size: 10.5pt; color: #333; margin-bottom: 3px; }
-
-  .skills-grid { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; font-size: 10.5pt; }
-  .skills-grid dt { font-weight: 600; color: #333; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 118px 1fr;
+    gap: 1px 10px;
+    font-size: 8.4pt;
+  }
+  .skills-grid dt { font-weight: 700; color: #333; }
   .skills-grid dd { color: #444; }
 
-  .project { margin-bottom: 12px; }
-  .project-title { font-weight: 700; font-size: 10.5pt; }
-  .project-title a { color: #0a4d8c; text-decoration: none; }
-  .project-stack { font-size: 9.5pt; color: #666; font-style: italic; margin-bottom: 3px; }
+  .entry { margin-bottom: 4px; }
+  .entry-title { font-weight: 700; font-size: 8.4pt; }
+  .entry-meta { color: #0a4d8c; }
+  ul { padding-left: 15px; margin-top: 2px; }
+  li { font-size: 8.4pt; color: #333; margin-bottom: 1px; }
+  a { color: #0a4d8c; text-decoration: none; }
 
-  .edu { display: flex; justify-content: space-between; margin-bottom: 6px; }
-  .edu-degree { font-weight: 600; }
-  .edu-date { font-size: 9.5pt; color: #666; }
+  .project { margin-bottom: 3px; }
+  .project-title { font-weight: 700; font-size: 8.4pt; }
+  .project-stack { font-size: 8.2pt; color: #666; font-style: italic; margin-bottom: 1px; }
+
+  .edu { margin-bottom: 2px; }
+
+  @page { size: Letter; margin: 0.35in; }
 
   @media print {
-    body { background: #fff; padding: 0; }
-    .page { box-shadow: none; padding: 30px 40px; max-width: none; }
-    @page { margin: 0.5in; size: A4; }
+    html, body { background: #fff !important; }
+    body { padding: 0; font-size: 8.4pt; line-height: 1.26; }
+    .toolbar, .site-header, .site-nav, .site-footer, nav, footer { display: none !important; }
+    .page { box-shadow: none; padding: 0; max-width: none; margin: 0; }
+    header { break-inside: avoid; }
+    h2 { break-after: avoid; page-break-after: avoid; }
+    .entry, .project, .edu, li { break-inside: avoid; page-break-inside: avoid; }
     a { color: #0a4d8c !important; }
   }
 </style>
-  <link rel="alternate" type="application/rss+xml" title="Agene S. Okoh � Build Log" href="/feed.xml" />
 </head>
 <body>
+
+<div class="toolbar">
+  <button type="button" onclick="window.print()">Print / Save as PDF</button>
+</div>
+
 <div class="page">
 
   <header>
-    <h1>Agene Sunday Okoh</h1>
-    <div class="subtitle">AI-Native Full Stack Developer · Software Engineer</div>
+    <h1>AGENE SUNDAY OKOH</h1>
+    <div class="subtitle">Full-Stack Software Engineer · AI-Native Developer</div>
     <div class="contact">
-      <a href="mailto:agenesunday143@gmail.com">agenesunday143@gmail.com</a>
-      <span>·</span>
-      <a href="https://wa.me/2348167135998">+234 816 713 5998</a>
-      <span>·</span>
-      Benue, Nigeria
-      <br/>
-      <a href="https://agene-okoh.vercel.app">agene-okoh.vercel.app</a>
-      <span>·</span>
-      <a href="https://www.linkedin.com/in/agene-sunday-4b35702aa">linkedin.com/in/agene-sunday-4b35702aa</a>
-      <span>·</span>
-      <a href="https://github.com/asobuilds">github.com/asobuilds</a>
+      Benue, Nigeria | <a href="tel:+2348167135998">+234 816 713 5998</a> | <a href="mailto:agenesunday143@gmail.com">agenesunday143@gmail.com</a><br />
+      <a href="https://agene-okoh-portfolio.vercel.app">agene-okoh-portfolio.vercel.app</a> | <a href="https://github.com/asobuilds">github.com/asobuilds</a> | <a href="https://linkedin.com/in/agene-sunday-4b35702aa">linkedin.com/in/agene-sunday-4b35702aa</a>
     </div>
   </header>
 
   <h2>Professional Summary</h2>
-  <p class="summary">
-    Full-stack developer with 2–3 years of hands-on experience building production web applications using Python, Go, and React. Specialized in AI-integrated systems, distributed architectures, and full case-lifecycle platforms. Shipped 5 live products — including a civic-tech safety platform (Go + React + PostgreSQL), an AI job-matching engine, and a paid client landing funnel. Comfortable owning the entire stack: database design, API architecture, frontend, deployment, and post-launch support. Open to full-time and contract roles.
-  </p>
+  <p class="summary">Full-Stack Software Engineer with 2–3 years of hands-on experience building and deploying production web applications using Python, Go, TypeScript/JavaScript, and React. Shipped 5 live products—including a real-time civic-tech safety platform, an AI job-matching engine, and paid client web funnels. Skilled across relational/GIS database design, REST/WebSocket APIs, modern frontend architecture, and CI/CD deployment. Seeking a Full-Stack Software Engineering Internship to contribute to production codebases and grow within a collaborative engineering team.</p>
 
   <h2>Technical Skills</h2>
   <dl class="skills-grid">
-    <dt>Languages</dt>       <dd>Python, Go, JavaScript (ES2023), SQL, HTML/CSS, Bash</dd>
-    <dt>Frontend</dt>        <dd>React 19, Vite, Tailwind, modern CSS (Grid, Flexbox, custom properties), PWA</dd>
-    <dt>Backend</dt>         <dd>FastAPI, Gin, GORM, Node.js, REST, GraphQL, WebSockets, JWT auth</dd>
-    <dt>Databases</dt>       <dd>PostgreSQL (incl. PostGIS), Redis, SQLite</dd>
-    <dt>AI / ML</dt>         <dd>scikit-learn, PyTorch, Hugging Face, OpenRouter, model fine-tuning, RAG</dd>
-    <dt>DevOps</dt>          <dd>Docker, Docker Compose, Vercel, Render, GitHub Actions, CI/CD</dd>
-    <dt>Focus Areas</dt>     <dd>Distributed systems, API design, real-time systems, GIS</dd>
-    <dt>Spoken Languages</dt><dd>English (fluent), Idoma (native), Nigerian Pidgin (fluent)</dd>
+    <dt>Languages:</dt><dd>Python, Go, JavaScript (ES2023), TypeScript, SQL, HTML5/CSS3, Bash</dd>
+    <dt>Frontend:</dt><dd>React 19, Next.js, Vite, Tailwind CSS, Modern CSS (Grid, Flexbox, Custom Properties), PWA</dd>
+    <dt>Backend &amp; APIs:</dt><dd>FastAPI, Gin, GORM, Node.js, REST APIs, GraphQL, WebSockets, JWT Authentication</dd>
+    <dt>Databases:</dt><dd>PostgreSQL (including PostGIS), Redis, SQLite, Supabase</dd>
+    <dt>AI / ML &amp; DevOps:</dt><dd>PyTorch, scikit-learn, Hugging Face, OpenRouter, Gemini AI, RAG, Docker, GitHub Actions, Vercel, Render</dd>
+    <dt>Languages Spoken:</dt><dd>English (Fluent), Nigerian Pidgin (Fluent), Idoma (Native)</dd>
   </dl>
 
   <h2>Experience</h2>
 
-  <div class="job">
-    <div class="job-header">
-      <span class="job-title">Freelance Full Stack Developer</span>
-      <span class="job-date">2023 — Present</span>
-    </div>
-    <div class="job-company">Self-employed · Remote · Benue, Nigeria</div>
+  <div class="entry">
+    <div class="entry-title"><span class="entry-meta">Freelance Full-Stack Software Engineer · Self-Employed · Remote · Benue, Nigeria | 2023 — Present</span></div>
     <ul>
-      <li>Designed and shipped <strong>NativityGuard</strong> — a civic-tech platform bridging rural Nigerian communities and local security units with Go, React 19, and PostgreSQL; owns full case lifecycle, GIS crime-index map, and audit trail.</li>
-      <li>Built <strong>DevCraft Career</strong> — a CV builder + AI job matcher that scans private, government, and freelance listings and notifies users with direct apply links.</li>
-      <li>Delivered a paid client project (<strong>LeadClear Journal</strong> landing page) — integrated Selar for payments and Systeme.io for lead funnel; client feedback: "exactly what I had in mind and even better."</li>
-      <li>Developing <strong>Agro-Shield (Collaborative)</strong> — a digital agriculture platform connecting farmers to buyers, storage, AI crop diagnosis, marketplace, Flutterwave payments, and USSD access, featuring <a href="https://agroshield.com.ng">agroshield.com.ng</a> and <a href="https://github.com/etoosammy01/Agro-Shield">github.com/etoosammy01/Agro-Shield</a> (Go · PostgreSQL · Flutterwave · Gemini AI · USSD).</li>
-      <li>Collaborating on <strong>My Creative Partner</strong> — a 3D philosophical game where text/voice prompts generate real-time visualizations of user ideas.</li>
+      <li>Architected and deployed end-to-end full-stack applications across civic-tech, career-tech, and agritech domains using Go, Python, React 19, and PostgreSQL.</li>
+      <li>Delivered a paid client landing page and conversion funnel (LeadClear Journal), integrating Selar payment processing and Systeme.io lead capture on schedule.</li>
+      <li>Collaborated in multi-developer teams on GitHub to implement layered backend services, AI integrations, third-party payment gateways, and real-time interfaces.</li>
     </ul>
   </div>
 
-  <div class="job">
-    <div class="job-header">
-      <span class="job-title">Contract Stock Verification Officer</span>
-      <span class="job-date">2022</span>
-    </div>
-    <div class="job-company">Port Harcourt Refinery · Contract · Rivers, Nigeria</div>
+  <div class="entry">
+    <div class="entry-title"><span class="entry-meta">Full-Stack Software Engineer Fellow · LEARN2EARN · Otukpo Campus | 2026 — Present</span></div>
     <ul>
-      <li>Conducted physical stock-taking of excess materials and reconciled counts against inventory records.</li>
-      <li>Flagged discrepancies to site supervisors, contributing to inventory accuracy for refinery operations.</li>
+      <li>Currently undergoing intensive hands-on training and building production-grade full-stack applications in modern web engineering, system architecture, and collaborative agile workflows.</li>
+      <li>Applying software engineering best practices across backend APIs, relational databases, and responsive frontends while shipping real-world cohort projects.</li>
     </ul>
   </div>
 
-  <div class="job">
-    <div class="job-header">
-      <span class="job-title">Software Developer (Self-Directed)</span>
-      <span class="job-date">2022 — 2023</span>
-    </div>
-    <div class="job-company">Personal Projects · Remote</div>
-    <ul>
-      <li>Built multiple full-stack web applications from concept through deployment.</li>
-      <li>Implemented authentication, API integrations, and database design across projects.</li>
-      <li>Developed AI-integrated prototypes using Streamlit and Python.</li>
-    </ul>
-  </div>
-
-  <h2>Selected Projects</h2>
+  <h2>Selected Full-Stack Projects</h2>
 
   <div class="project">
-    <div class="project-title">NativityGuard — <a href="https://github.com/asobuilds/nativity-guard">github.com/asobuilds/nativity-guard</a></div>
-    <div class="project-stack">Go 1.21 · Gin · GORM · React 19 · PostgreSQL · PostGIS · Redis · Docker · OpenRouter</div>
+    <div class="project-title">NativityGuard · <a href="https://github.com/asobuilds/nativity-guard">github.com/asobuilds/nativity-guard</a> | Civic-Tech Safety Platform</div>
+    <div class="project-stack">Go 1.21 · Gin · GORM · React 19 · PostgreSQL · PostGIS · Redis · WebSockets · Docker</div>
     <ul>
-      <li>Full case lifecycle: signal → intake → triage → dispatch → investigation → audit → prevention</li>
-      <li>GIS crime-index map, SOS alerts, role-based permissions across 4 user types</li>
-      <li>Real-time WebSocket hub for live case updates and notifications</li>
+      <li>Engineered a full case-lifecycle system (intake, triage, dispatch, investigation, audit) connecting rural communities with local security units.</li>
+      <li>Built an interactive PostGIS crime-index map, SOS alerting, role-based access control across 4 user tiers, and a real-time WebSocket notification hub.</li>
     </ul>
   </div>
 
   <div class="project">
-    <div class="project-title">DevCraft Career — <a href="https://devcraft-career.vercel.app/">devcraft-career.vercel.app</a></div>
-    <div class="project-stack">React · Python · Job APIs · Vercel</div>
+    <div class="project-title">DevCraft Career · <a href="https://devcraft-career.vercel.app">devcraft-career.vercel.app</a> | AI Job-Matching &amp; CV Platform</div>
+    <div class="project-stack">React · Python · Automated Scrapers · REST APIs · Vercel</div>
     <ul>
-      <li>CV builder with template selection and certificate attachment</li>
-      <li>Scheduled job scanner across private/government/freelance sources with match scoring</li>
-      <li>Notification system delivering matched jobs with direct apply links</li>
+      <li>Developed an ATS-friendly CV builder with template customization alongside an automated scanner indexing Nigerian private, government, and freelance job boards.</li>
+      <li>Implemented skill-based job match scoring and automated direct-apply alerts to streamline user job applications.</li>
     </ul>
   </div>
 
   <div class="project">
-    <div class="project-title">LeadClear Journal (Client Work) — <a href="https://leadclear-journal-landing.vercel.app/">leadclear-journal-landing.vercel.app</a></div>
-    <div class="project-stack">HTML/CSS/JS · Selar · Systeme.io · Vercel</div>
+    <div class="project-title">Agro-Shield (Collaborative) · <a href="https://github.com/etoosammy01/Agro-Shield">github.com/etoosammy01/Agro-Shield</a> · <a href="https://agroshield.com.ng">agroshield.com.ng</a> | Digital Agriculture Platform</div>
+    <div class="project-stack">Go · PostgreSQL · Google Gemini AI · Flutterwave · USSD</div>
     <ul>
-      <li>Conversion-focused landing page for a paid 30-day leadership journal</li>
-      <li>Payment integration with Selar; lead capture wired to Systeme.io funnel</li>
+      <li>Designed a layered Go backend (Handlers, Services, Repositories) backed by PostgreSQL supporting farmer-to-buyer marketplace and storage workflows.</li>
+      <li>Integrated Google Gemini AI for automated crop disease diagnosis, Flutterwave escrow for secure payments, and USSD access for low-connectivity users.</li>
     </ul>
   </div>
 
   <div class="project">
-    <div class="project-title">Agro-Shield (Collaborative) — <a href="https://github.com/etoosammy01/Agro-Shield">github.com/etoosammy01/Agro-Shield</a></div>
-    <div class="project-stack">Go · PostgreSQL · Flutterwave · Gemini AI · USSD</div>
+    <div class="project-title">LeadClear Journal (Client Project) · <a href="https://leadclear-journal-landing.vercel.app">leadclear-journal-landing.vercel.app</a> | Paid Commercial Web Funnel</div>
+    <div class="project-stack">HTML5 · CSS3 · Vanilla JavaScript · Selar · Systeme.io · Vercel</div>
     <ul>
-      <li>Digital agriculture platform connecting farmers to buyers, storage, AI crop diagnosis, marketplace, Flutterwave payments, and USSD access (<a href="https://agroshield.com.ng">agroshield.com.ng</a>)</li>
-      <li>Layered Go architecture (Handlers → Services → Repositories) with PostgreSQL for relational data integrity</li>
-      <li>Integrated Google Gemini AI for automated crop disease diagnosis and advisory; Flutterwave escrow for secure transactions</li>
+      <li>Built a high-converting responsive product landing page wired to Selar for instant digital checkout and Systeme.io for automated email lead capture.</li>
     </ul>
   </div>
 
   <div class="project">
-    <div class="project-title">My Creative Partner (Collaborative) — <a href="https://github.com/asobuilds/my-creative-partner">github.com/asobuilds/my-creative-partner</a></div>
-    <div class="project-stack">3D · AI · Voice Interface · Text Prompting</div>
+    <div class="project-title">My Creative Partner (Collaborative) · <a href="https://github.com/asobuilds/my-creative-partner">github.com/asobuilds/my-creative-partner</a> | Interactive 3D AI Game</div>
+    <div class="project-stack">JavaScript · 3D Web Pipeline · Voice &amp; Text AI Prompting</div>
     <ul>
-      <li>3D/4K/HD philosophical quest game with text and voice prompt interface</li>
-      <li>Real-time 3D visualization pipeline for user-generated ideas</li>
+      <li>Co-developed a 3D philosophical quest experience translating user voice and text prompts into real-time visual scenes.</li>
     </ul>
   </div>
 
-  <h2>Education & Training</h2>
-  <div class="edu">
-    <span class="edu-degree">B.A. Philosophy — Federal University Lafia</span>
-    <span class="edu-date">2018 — 2024</span>
-  </div>
-  <div class="edu">
-    <span class="edu-degree">Learn@Earn Nigeria — Software Development Program</span>
-    <span class="edu-date">2022</span>
-  </div>
+  <h2>Education &amp; Training</h2>
+  <div class="edu">LEARN2EARN — Full-Stack Software Engineer | 2026</div>
+  <div class="edu">Federal University Lafia — B.A. Philosophy | 2018 — 2024</div>
 
 </div>
 </body>
